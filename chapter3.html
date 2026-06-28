@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3: Classes & Objects — Hinglish Exam Prep</title>
+<style>
+  :root{--bg:#0f1226;--bg2:#161a36;--card:#1c2143;--card2:#232a52;--txt:#e8ebff;--muted:#a3a9d4;--accent:#7c5cff;--accent2:#37e0c2;--code-bg:#0c0f22;--code-kw:#ff79c6;--code-str:#37e0c2;--code-com:#6b7299;--code-fn:#82aaff;--code-num:#ffb86c;--ok:#3ddc84;--warn:#ffb347;--border:#2c3463;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  html[data-theme="light"]{--bg:#f4f6ff;--bg2:#fff;--card:#fff;--card2:#eef1ff;--txt:#161a36;--muted:#5a6190;--accent:#6a3df0;--accent2:#0f9b87;--code-bg:#0c0f22;--border:#dfe3ff;--shadow:0 8px 24px rgba(80,80,160,.12)}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent),var(--bg);color:var(--txt);line-height:1.65;transition:.25s}
+  a{color:var(--accent2)}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(15,18,38,.95),rgba(15,18,38,.78));border-bottom:1px solid var(--border)}
+  html[data-theme="light"] header{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82))}
+  .head-inner{max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .logo .py{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:1rem}
+  .head-spacer{flex:1}
+  .search{flex:1;min-width:180px;max-width:340px;position:relative}
+  .search input{width:100%;padding:9px 14px 9px 38px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--txt);font-size:.92rem;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+  .tbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+  .tbtn:hover{border-color:var(--accent)}
+  .backlink{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;text-decoration:none;color:var(--txt);font-size:1.2rem;flex-shrink:0}
+  .backlink:hover{border-color:var(--accent);color:var(--accent)}
+  .progress-wrap{max-width:1150px;margin:0 auto;padding:0 20px 12px}
+  .progress-bar{height:8px;border-radius:30px;background:var(--card);overflow:hidden;border:1px solid var(--border)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.4s}
+  .progress-label{font-size:.78rem;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}
+  .hero{max-width:1150px;margin:0 auto;padding:26px 20px 6px}
+  .hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.25}
+  .hero p{margin:0;color:var(--muted);max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:.74rem;padding:5px 11px;border-radius:30px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  .wrap{max-width:1150px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+  nav.toc{position:sticky;top:140px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;max-height:78vh;overflow:auto}
+  nav.toc h3{margin:6px 8px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  nav.toc a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:.86rem;margin-bottom:2px}
+  nav.toc a:hover{background:var(--card2)}
+  nav.toc a.active{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(55,224,194,.12))}
+  nav.toc a .num{width:22px;height:22px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+  nav.toc a.done .num{background:var(--ok);color:#06310f}
+  main{min-width:0}
+  .qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .qhead{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .qhead:hover{background:var(--card2)}
+  .qnum{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+  .qtitle{flex:1;font-weight:700;font-size:1.04rem}
+  .qtoggle{font-size:1.3rem;color:var(--muted);transition:.3s}
+  .qcard.open .qtoggle{transform:rotate(45deg)}
+  .qbody{display:none;padding:2px 20px 22px;border-top:1px solid var(--border)}
+  .qcard.open .qbody{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .qbody h4{margin:18px 0 8px;font-size:1rem;color:var(--accent2)}
+  .qbody p{margin:8px 0}
+  .hi{color:var(--txt)}.term{color:var(--accent);font-weight:700}
+  .note{border-left:4px solid var(--accent);background:var(--card2);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.92rem}
+  .note.tip{border-color:var(--accent2)}.note.warn{border-color:var(--warn)}.note b{color:var(--txt)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+  table.modes{width:100%;border-collapse:collapse;font-size:.9rem;min-width:440px}
+  table.modes th,table.modes td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  table.modes th{background:var(--card2)}
+  table.modes td code{background:var(--code-bg);color:var(--code-str);padding:2px 8px;border-radius:6px;font-weight:700}
+  .codebox{position:relative;margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .codebar{display:flex;align-items:center;justify-content:space-between;background:#070a18;padding:7px 12px;font-size:.74rem;color:var(--code-com)}
+  .codebar .dots{display:flex;gap:6px}
+  .codebar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .codebar .dots i:nth-child(1){background:#ff5f56}.codebar .dots i:nth-child(2){background:#ffbd2e}.codebar .dots i:nth-child(3){background:#27c93f}
+  .copybtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.72rem}
+  .copybtn:hover{color:var(--txt);border-color:var(--accent2)}
+  pre{margin:0;padding:14px 16px;background:var(--code-bg);overflow:auto;font-size:.86rem;line-height:1.6}
+  code,pre{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  pre .kw{color:var(--code-kw)}pre .str{color:var(--code-str)}pre .com{color:var(--code-com);font-style:italic}
+  pre .fn{color:var(--code-fn)}pre .num{color:var(--code-num)}pre .out{color:#7fdcff}
+  .donebar{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);flex-wrap:wrap}
+  .donebtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--txt);cursor:pointer;font-weight:600;font-size:.88rem}
+  .donebtn:hover{border-color:var(--ok)}
+  .donebtn.done{background:var(--ok);color:#06310f;border-color:var(--ok)}
+  .examq{font-size:.78rem;color:var(--muted);font-style:italic}
+  .quiz{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-top:30px}
+  .quiz h2{margin:0 0 4px}.quiz .qmeta{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .quizq{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card2)}
+  .quizq .qtext{font-weight:600;margin-bottom:10px}
+  .opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:9px;margin:7px 0;cursor:pointer;background:var(--card);transition:.15s;font-size:.92rem}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(61,220,132,.18);border-color:var(--ok)}
+  .opt.wrong{background:rgba(255,99,99,.16);border-color:#ff6363}
+  .opt.disabled{pointer-events:none;opacity:.92}
+  .expl{font-size:.85rem;color:var(--muted);margin-top:8px;display:none;border-left:3px solid var(--accent2);padding-left:10px}
+  .quizq.answered .expl{display:block}
+  .score{font-size:1.1rem;font-weight:700;text-align:center;padding:14px;border-radius:12px;background:var(--card2);margin-top:8px;display:none}
+  .resetq{margin-top:10px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 20px 50px}
+  .toTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);display:none;z-index:60}
+  .toTop.show{display:grid;place-items:center}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+  .miniBtn{font-size:.78rem;padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--txt);cursor:pointer}
+  .miniBtn:hover{border-color:var(--accent)}
+  .nores{display:none;text-align:center;padding:30px;color:var(--muted)}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr;gap:16px;padding:14px 14px 70px}nav.toc{position:static;max-height:none;order:-1;display:flex;gap:8px;overflow-x:auto;padding:10px;-webkit-overflow-scrolling:touch}nav.toc h3{display:none}nav.toc a{flex:0 0 auto;margin-bottom:0;font-size:.8rem;white-space:nowrap}nav.toc a span:last-child{max-width:120px;overflow:hidden;text-overflow:ellipsis}.hero h1{font-size:1.45rem}}
+  @media(max-width:600px){.head-inner{padding:10px 12px;gap:9px}.logo span:last-child{font-size:.95rem}.search{order:3;flex-basis:100%;max-width:none}.progress-wrap{padding:0 12px 10px}.progress-label{font-size:.72rem}.progress-label span:last-child{display:none}.hero{padding:18px 14px 4px}.hero h1{font-size:1.25rem}.hero p{font-size:.9rem}.badge{font-size:.68rem;padding:4px 9px}.qhead{padding:14px 14px;gap:10px}.qnum{width:32px;height:32px;border-radius:9px;font-size:.92rem}.qtitle{font-size:.95rem}.qbody{padding:2px 14px 18px}.qbody h4{font-size:.93rem}pre{font-size:.78rem;padding:12px}.codebar{font-size:.68rem}table.modes{font-size:.8rem}table.modes th,table.modes td{padding:7px 8px}.quiz{padding:16px}.opt{font-size:.88rem;padding:9px 11px}.toTop{bottom:16px;right:16px;width:42px;height:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a class="backlink" href="index.html" title="All chapters">←</a>
+    <div class="logo"><span class="dot">🧩</span><span><span class="py">Ch 3</span> · Classes &amp; Objects</span></div>
+    <div class="head-spacer"></div>
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="search" type="text" placeholder="Search topic / keyword..."></div>
+    <button class="tbtn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="pfill"></div></div><div class="progress-label"><span id="ptext">0 of 10 topics done</span><span>Tip: mark topics as you revise ✓</span></div></div>
+</header>
+
+<section class="hero">
+  <h1>Chapter 3 — Classes &amp; Objects (OOP) 🧩</h1>
+  <p>Class, object, self, constructor, namespaces aur method types — saare 10 questions ka <b class="hi">Hinglish</b> explanation, copy-ready code ke saath. Padho, code try karo, quiz se revision pakka. 💪</p>
+  <div class="badges"><span class="badge">10 Questions</span><span class="badge">OOP Basics</span><span class="badge">Hinglish Notes</span><span class="badge">Copy-ready Code</span><span class="badge">Self Quiz</span></div>
+  <div class="controls"><button class="miniBtn" onclick="setAll(true)">＋ Expand all</button><button class="miniBtn" onclick="setAll(false)">－ Collapse all</button><button class="miniBtn" onclick="resetProgress()">↺ Reset progress</button><button class="miniBtn" onclick="document.getElementById('quiz').scrollIntoView()">📝 Jump to Quiz</button></div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" id="toc"><h3>Topics</h3></nav>
+  <main id="main">
+
+  <article class="qcard" id="q1" data-keys="class object oop blueprint instance state behavior identity employee">
+    <div class="qhead"><div class="qnum">1</div><div class="qtitle">Class and Object — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Class and Object with a suitable example.</p>
+      <p>Object-Oriented Programming (OOP) ek tarika hai jisme related <b>properties</b> aur <b>behaviors</b> ko ek <b>object</b> me bundle karte hain. Python ek object-oriented language hai — almost saara code <code>class</code> ke through banta hai.</p>
+      <p><span class="term">Class</span> ek <b>blueprint (naksha/template)</b> hai. <span class="term">Object</span> us class ki ek <b>instance</b> hai — yaani blueprint ki ek actual copy with real values. Class ek idea hai, object woh idea zameen par.</p>
+      <p>Ek object ke 3 hisse hote hain: <b>State</b> (attributes/properties), <b>Behavior</b> (methods), aur <b>Identity</b> (unique naam jisse objects ek-doosre se interact karte hain).</p>
+      <h4>Example</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>class_object.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">employee</span>:
+    id = <span class="num">10</span>
+    name = <span class="str">"Priti"</span>
+    <span class="kw">def</span> <span class="fn">display</span>(self):
+        <span class="fn">print</span>(<span class="str">"%d %s"</span> % (self.id, self.name))
+
+emp = <span class="fn">employee</span>()      <span class="com"># object banaya (instance)</span>
+emp.<span class="fn">display</span>()
+<span class="com"># Output: 10 Priti</span></pre></div>
+      <div class="note tip"><b>One-liner:</b> Class = blueprint, Object = us blueprint ki real copy (instance). Class ek baar, objects kitne bhi.</div>
+      <div class="donebar"><button class="donebtn" data-q="q1">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q2" data-keys="self parameter init constructor instance initialize special method first parameter">
+    <div class="qhead"><div class="qnum">2</div><div class="qtitle">self parameter &amp; __init__() constructor</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the self parameter and __init__() constructor in Python.</p>
+      <h4>self parameter</h4>
+      <p><span class="term">self</span> current instance (object) ko refer karta hai aur uske class variables ko access karta hai. Naam kuch bhi rakh sakte ho, par ye class ke kisi bhi method ka <b>pehla parameter</b> hona zaroori hai. Jab method call karte ho to Python self apne aap bhej deta hai.</p>
+      <h4>__init__() constructor</h4>
+      <p><code>__init__()</code> ek special method hai jise <b>constructor</b> kehte hain. Jab bhi naya object banta hai, Python ise <b>automatically call</b> karta hai. Iska kaam object ki properties ko initialize (values assign) karna hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>init_self.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">employee</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, salary):   <span class="com"># constructor</span>
+        self.name = name
+        self.salary = salary
+
+p1 = <span class="fn">employee</span>(<span class="str">"Priti"</span>, <span class="num">2500</span>)   <span class="com"># __init__ auto call</span>
+<span class="fn">print</span>(p1.name)     <span class="com"># Priti</span>
+<span class="fn">print</span>(p1.salary)   <span class="com"># 2500</span></pre></div>
+      <div class="note tip"><b>Yaad rakho:</b> <code>__init__()</code> = object bante hi chalne wala constructor. <code>self</code> = "ye wala object". Baaki methods me bhi self pehla parameter rehta hai (par call karte waqt khud nahi dena padta).</div>
+      <div class="donebar"><button class="donebtn" data-q="q2">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q3" data-keys="namespace built-in global enclosing local scope types name dictionary nested legb">
+    <div class="qhead"><div class="qnum">3</div><div class="qtitle">Namespace &amp; its types (Built-in, Global, Enclosing, Local)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. What is a Namespace? Explain the different types of namespaces in Python.</p>
+      <p><span class="term">Namespace</span> har object ko ek unique naam dene ka tarika hai. Ye known (symbolic) names ka ek collection hai aur har naam kis cheez ko refer karta hai uski detail rakhta hai. Soch lo dictionary jaisa — <b>naam = key</b>, <b>object = value</b>. Isse Python interpreter exact variable/method samajh pata hai (scope + name).</p>
+      <p>Python me <b>4 types</b> ke namespaces hote hain:</p>
+      <h4>1. Built-in Namespace</h4>
+      <p>Python ke <b>pre-defined</b> names — jaise <code>print</code>, <code>len</code>, <code>max</code>, <code>Exception</code>. Ye kisi bhi program me hamesha available rehte hain. Interpreter start hone par ban jaate hain aur interpreter band hone par khatam.</p>
+      <h4>2. Global Namespace</h4>
+      <p>Poore <b>module/program</b> ka namespace. Top-level par define names (functions, classes, imported modules) ismein aate hain. Main body execute hone par banta hai aur interpreter terminate hone tak rehta hai.</p>
+      <h4>3. Local Namespace</h4>
+      <p>Kisi <b>function/method ke andar</b> banta hai. Ismein function ke local names hote hain jo sirf usi function ke scope me accessible hain. Function khatam hone par ye namespace bhi khatam.</p>
+      <h4>4. Enclosing Namespace</h4>
+      <p>Ye <b>nested functions</b> (function ke andar function) ke liye hai. Outer function ka scope jo inner function ko "enclose" karta hai. Inner function ke liye outer ke variables enclosing namespace me aate hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>enclosing.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">def</span> <span class="fn">f</span>():
+    <span class="fn">print</span>(<span class="str">'Initiate f()'</span>)
+    <span class="kw">def</span> <span class="fn">g</span>():            <span class="com"># nested function</span>
+        <span class="fn">print</span>(<span class="str">'Initiate g()'</span>)
+        <span class="fn">print</span>(<span class="str">'End g()'</span>)
+        <span class="kw">return</span>
+    <span class="fn">g</span>()
+    <span class="fn">print</span>(<span class="str">'End f()'</span>)
+    <span class="kw">return</span>
+<span class="fn">f</span>()
+<span class="com"># f() ka namespace g() ko enclose karta hai</span></pre></div>
+      <div class="note tip"><b>Order (LEGB):</b> Python naam dhoondhta hai is order me — <b>L</b>ocal → <b>E</b>nclosing → <b>G</b>lobal → <b>B</b>uilt-in.</div>
+      <div class="donebar"><button class="donebtn" data-q="q3">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q4" data-keys="instance variable class variable shared specific self difference">
+    <div class="qhead"><div class="qnum">4</div><div class="qtitle">Instance Variables vs Class Variables</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Differentiate between Instance Variables and Class Variables.</p>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Instance Variables</th><th>Class Variables</th></tr>
+        <tr><td>Kisi ek specific instance (object) ke liye unique hote hain.</td><td>Class ke saare instances me shared hote hain.</td></tr>
+        <tr><td>Methods ke andar <code>self</code> use karke define hote hain.</td><td>Class ke andar, lekin kisi method ke bahar define hote hain.</td></tr>
+        <tr><td>Har object ki apni alag copy.</td><td>Ek hi copy sab objects share karte hain.</td></tr>
+      </table></div>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>variables.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Student</span>:
+    college = <span class="str">"ABC"</span>          <span class="com"># class variable (shared)</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        self.name = name        <span class="com"># instance variable (unique)</span>
+
+s1 = <span class="fn">Student</span>(<span class="str">"Amit"</span>)
+s2 = <span class="fn">Student</span>(<span class="str">"Riya"</span>)
+<span class="fn">print</span>(s1.name, s1.college)   <span class="com"># Amit ABC</span>
+<span class="fn">print</span>(s2.name, s2.college)   <span class="com"># Riya ABC (college shared)</span></pre></div>
+      <div class="note tip"><b>Trick:</b> <code>self.x</code> = instance variable (har object alag). Class ke andar seedha <code>x = ...</code> = class variable (sabme same).</div>
+      <div class="donebar"><button class="donebtn" data-q="q4">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q5" data-keys="instance method self operate instance-specific data attributes common">
+    <div class="qhead"><div class="qnum">5</div><div class="qtitle">Instance Methods — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Instance Methods with suitable examples.</p>
+      <p><span class="term">Instance methods</span> ek class ke instances par operate karte hain aur instance-specific data (attributes) ko access/modify kar sakte hain. Inka pehla parameter <code>self</code> hota hai.</p>
+      <p><b>Key points:</b> instance attributes aur class attributes dono access kar sakte hain; inhe call karne ke liye class ka ek <b>instance (object)</b> chahiye. Ye Python me sabse common type ke methods hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>instance_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">MyClass</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, value):
+        self.value = value
+    <span class="kw">def</span> <span class="fn">instance_method</span>(self):
+        <span class="kw">return</span> <span class="str">f"Instance method called, value is {self.value}"</span>
+
+obj = <span class="fn">MyClass</span>(<span class="num">10</span>)
+<span class="fn">print</span>(obj.<span class="fn">instance_method</span>())
+<span class="com"># Output: Instance method called, value is 10</span></pre></div>
+      <div class="note tip"><b>Pehchano:</b> Method ka pehla parameter <code>self</code> hai → instance method. Object ke through call hota hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q5">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q6" data-keys="static method staticmethod decorator no self cls utility regular function organization">
+    <div class="qhead"><div class="qnum">6</div><div class="qtitle">Static Methods — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Static Methods with suitable examples.</p>
+      <p><span class="term">Static methods</span> na class ka data access/modify karte hain, na instance ka. Inhe <code>@staticmethod</code> decorator se define karte hain aur ye <code>self</code> ya <code>cls</code> parameter nahi lete.</p>
+      <p><b>Key points:</b> ye regular function jaisa behave karte hain par organization ke liye class ke andar rakhe jaate hain. Class aur instance — dono se call ho sakte hain. Aksar utility functions ke liye use hote hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>static_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">MyClass</span>:
+    <span class="kw">@staticmethod</span>
+    <span class="kw">def</span> <span class="fn">static_method</span>():
+        <span class="kw">return</span> <span class="str">"Static method called"</span>
+
+<span class="fn">print</span>(MyClass.<span class="fn">static_method</span>())
+<span class="com"># Output: Static method called</span></pre></div>
+      <div class="note tip"><b>Pehchano:</b> <code>@staticmethod</code> + na self na cls → utility function jo class me organized hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q6">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q7" data-keys="class method classmethod decorator cls class attribute bound factory">
+    <div class="qhead"><div class="qnum">7</div><div class="qtitle">Class Methods — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Class Methods with suitable examples.</p>
+      <p><span class="term">Class methods</span> class ke saath bound hote hain (instance ke saath nahi). Inhe <code>@classmethod</code> decorator se define karte hain aur inka pehla parameter <code>cls</code> hota hai (class itself).</p>
+      <p><b>Key points:</b> ye class attributes ko access/modify kar sakte hain (instance attributes ko nahi). Class aur instance dono se call ho sakte hain. Aksar class-level operations ya alternative constructors (factory methods) ke liye use hote hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>class_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">MyClass</span>:
+    class_attribute = <span class="str">"class_value"</span>
+    <span class="kw">@classmethod</span>
+    <span class="kw">def</span> <span class="fn">class_method</span>(cls):
+        <span class="kw">return</span> <span class="str">f"Class method called, class_attribute is {cls.class_attribute}"</span>
+
+<span class="fn">print</span>(MyClass.<span class="fn">class_method</span>())
+<span class="com"># Output: Class method called, class_attribute is class_value</span></pre></div>
+      <div class="note tip"><b>Pehchano:</b> <code>@classmethod</code> + pehla parameter <code>cls</code> → class-level data ke saath kaam.</div>
+      <div class="donebar"><button class="donebtn" data-q="q7">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q8" data-keys="difference instance static class method comparison self cls decorator table">
+    <div class="qhead"><div class="qnum">8</div><div class="qtitle">Instance vs Static vs Class Method</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Differentiate between Instance Method, Static Method, and Class Method.</p>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Aspect</th><th>Instance Method</th><th>Static Method</th><th>Class Method</th></tr>
+        <tr><td>Definition</td><td>Class ke andar method jiska first param <code>self</code> (instance).</td><td>Method bina implicit first arg, <code>@staticmethod</code> se.</td><td>Class se bound method, <code>@classmethod</code> se.</td></tr>
+        <tr><td>First argument</td><td><code>self</code> (instance).</td><td>Koi implicit first arg nahi.</td><td><code>cls</code> (class).</td></tr>
+        <tr><td>Access</td><td>Instance attributes access/modify.</td><td>Na class na instance data access.</td><td>Class attributes access/modify.</td></tr>
+        <tr><td>Usage</td><td>Individual instance ke operations.</td><td>Utility functions jo state par depend nahi.</td><td>Class-level data se related operations.</td></tr>
+      </table></div>
+      <div class="note tip"><b>Quick recall:</b> <code>self</code> → instance method, <code>cls</code> → class method, <b>kuch nahi</b> → static method.</div>
+      <div class="donebar"><button class="donebtn" data-q="q8">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q9" data-keys="passing functionality between classes object inside another dog house composition">
+    <div class="qhead"><div class="qnum">9</div><div class="qtitle">Passing Functionality Between Classes</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Passing Functionality Between Classes with an example.</p>
+      <p>Python me hum ek class ka <b>instance doosri class ke andar</b> bana ke functionality pass kar sakte hain. Iske liye ek class ka object doosri class ke <code>__init__</code> ya method ke andar use karte hain. (Isse <b>composition</b> bhi kehte hain.)</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>passing_functionality.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Dog</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        self.name = name
+    <span class="kw">def</span> <span class="fn">bark</span>(self):
+        <span class="fn">print</span>(<span class="str">f"{self.name} says woof!"</span>)
+
+<span class="kw">class</span> <span class="fn">House</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, dog):
+        self.dog = dog          <span class="com"># Dog ka object House ke andar</span>
+    <span class="kw">def</span> <span class="fn">call_dog</span>(self):
+        self.dog.<span class="fn">bark</span>()         <span class="com"># Dog ki bark() use kar rahe</span>
+
+fido = <span class="fn">Dog</span>(<span class="str">"Fido"</span>)
+my_house = <span class="fn">House</span>(fido)
+my_house.<span class="fn">call_dog</span>()           <span class="com"># Output: Fido says woof!</span></pre></div>
+      <p>Yahan <code>House</code> class ke paas <code>Dog</code> ka instance hai, aur <code>House</code> ka <code>call_dog</code> method <code>Dog</code> ke <code>bark</code> method ko use kar leta hai.</p>
+      <div class="donebar"><button class="donebtn" data-q="q9">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q10" data-keys="inner class nested class human head enclosing members indentation">
+    <div class="qhead"><div class="qnum">10</div><div class="qtitle">Inner Class — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Inner Class in Python with a suitable example.</p>
+      <p><span class="term">Inner class</span> (ya nested class) ek class hai jo doosri class ke <b>scope ke andar</b> define ki jaati hai. Inner class apni <b>enclosing (bahar wali) class</b> ke saare members access kar sakti hai. Proper indentation zaroori hai (PEP 8 ke hisab se 4 spaces).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>inner_class.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Human</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.name = <span class="str">'Guido'</span>
+        self.head = self.<span class="fn">Head</span>()    <span class="com"># inner class ka object</span>
+
+    <span class="kw">class</span> <span class="fn">Head</span>:                 <span class="com"># inner / nested class</span>
+        <span class="kw">def</span> <span class="fn">talk</span>(self):
+            <span class="kw">return</span> <span class="str">'talking...'</span>
+
+<span class="kw">if</span> __name__ == <span class="str">'__main__'</span>:
+    guido = <span class="fn">Human</span>()
+    <span class="fn">print</span>(guido.name)            <span class="com"># Guido</span>
+    <span class="fn">print</span>(guido.head.<span class="fn">talk</span>())     <span class="com"># talking...</span></pre></div>
+      <p>Upar <code>Head</code> inner class apna method rakhti hai. <code>Human</code> ka constructor ek naya <code>head</code> object banata hai. Inner classes methods aur variables dono encapsulate kar sakti hain.</p>
+      <div class="donebar"><button class="donebtn" data-q="q10">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <div class="nores" id="nores">😕 Koi topic match nahi hua. Search clear karke try karo.</div>
+
+  <section class="quiz" id="quiz">
+    <h2>📝 Quick Self-Quiz</h2>
+    <div class="qmeta">10 MCQs — apni tayari check karo. Option par click karke answer dekho.</div>
+    <div id="quizBox"></div>
+    <div class="score" id="score"></div>
+    <button class="resetq" onclick="resetQuiz()">↺ Retry quiz</button>
+  </section>
+  </main>
+</div>
+
+<button class="toTop" id="toTop" title="Top par jao">↑</button>
+<footer>Chapter 3: Classes &amp; Objects • <a href="index.html">← All Chapters</a> • Padhte raho ✓</footer>
+
+<script>
+const topics=[["q1","Class & Object"],["q2","self & __init__"],["q3","Namespaces"],["q4","Instance vs Class Var"],["q5","Instance Methods"],["q6","Static Methods"],["q7","Class Methods"],["q8","Method Types Diff"],["q9","Passing Functionality"],["q10","Inner Class"]];
+const toc=document.getElementById('toc');
+topics.forEach((t,i)=>{const a=document.createElement('a');a.href='#'+t[0];a.dataset.target=t[0];a.innerHTML=`<span class="num">${i+1}</span><span>${t[1]}</span>`;a.onclick=(e)=>{e.preventDefault();openCard(t[0],true);};toc.appendChild(a);});
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let done=load('ch3_done',{});
+function openCard(id,scroll){const c=document.getElementById(id);c.classList.add('open');if(scroll){window.scrollTo({top:c.offsetTop-110,behavior:'smooth'});}}
+document.querySelectorAll('.qhead').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+function setAll(open){document.querySelectorAll('.qcard').forEach(c=>c.classList.toggle('open',open));}
+document.querySelectorAll('.copybtn').forEach(btn=>{btn.addEventListener('click',(e)=>{e.stopPropagation();const pre=btn.closest('.codebox').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='✓ Copied';setTimeout(()=>btn.textContent=o,1300);}).catch(()=>{btn.textContent='Ctrl+C';});});});
+function refreshDone(){let n=0;document.querySelectorAll('.donebtn').forEach(b=>{const q=b.dataset.q;if(done[q]){b.classList.add('done');b.textContent='✓ Revised';n++;}else{b.classList.remove('done');b.textContent='○ Mark as revised';}});document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.target]));const pct=Math.round(n/10*100);document.getElementById('pfill').style.width=pct+'%';document.getElementById('ptext').textContent=`${n} of 10 topics done (${pct}%)`;}
+document.querySelectorAll('.donebtn').forEach(b=>{b.addEventListener('click',(e)=>{e.stopPropagation();const q=b.dataset.q;done[q]=!done[q];save('ch3_done',done);refreshDone();});});
+function resetProgress(){done={};save('ch3_done',done);refreshDone();}
+refreshDone();
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let any=false;document.querySelectorAll('.qcard').forEach(c=>{const txt=(c.dataset.keys+' '+c.innerText).toLowerCase();const show=q===''||txt.includes(q);c.style.display=show?'':'none';if(show&&q!=='')c.classList.add('open');if(show)any=true;});document.getElementById('nores').style.display=any?'none':'block';});
+const themeBtn=document.getElementById('themeBtn');
+let theme=load('study_theme','dark');
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);themeBtn.textContent=theme==='dark'?'🌙':'☀️';}
+applyTheme();
+themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';save('study_theme',theme);applyTheme();};
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{toTop.classList.toggle('show',window.scrollY>500);let cur='';document.querySelectorAll('.qcard').forEach(c=>{if(window.scrollY>=c.offsetTop-150)cur=c.id;});document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.target===cur));});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const quiz=[
+ {q:"Class aur Object me sahi kya hai?",o:["Object blueprint hai, class copy","Class blueprint hai, object instance/copy","Dono same hain","Class object ke andar hota hai"],a:1,e:"Class ek blueprint hai; object us class ki real instance (copy) hai."},
+ {q:"__init__() method kya hai?",o:["Static method","Constructor jo object bante hi call hota hai","Object delete karta hai","Class variable"],a:1,e:"__init__() constructor hai jo naya object banne par automatically call hota hai."},
+ {q:"self parameter kya refer karta hai?",o:["Class ko","Current instance (object) ko","Module ko","Parent class ko"],a:1,e:"self current instance ko refer karta hai aur method ka pehla parameter hota hai."},
+ {q:"print, len, max konse namespace me hain?",o:["Local","Global","Built-in","Enclosing"],a:2,e:"Ye Python ke pre-defined names hain — Built-in namespace me."},
+ {q:"Python me name lookup ka order (LEGB) kya hai?",o:["Global→Local→Built-in→Enclosing","Local→Enclosing→Global→Built-in","Built-in→Global→Local","Enclosing→Local→Built-in"],a:1,e:"LEGB: Local → Enclosing → Global → Built-in."},
+ {q:"Class variable kaise define hota hai?",o:["self se method ke andar","Class ke andar, method ke bahar","__init__ ke andar self se","Function me"],a:1,e:"Class variable class ke andar lekin kisi method ke bahar define hota hai aur sab instances me shared hota hai."},
+ {q:"@staticmethod ka kya hai?",o:["cls leta hai","self leta hai","Na self na cls, utility function","Constructor hai"],a:2,e:"Static method na self na cls leta; regular utility function jaisa, class me organized."},
+ {q:"Class method ka first parameter?",o:["self","cls","this","obj"],a:1,e:"@classmethod ka pehla parameter cls (class itself) hota hai."},
+ {q:"Instance method ko call karne ke liye kya chahiye?",o:["Sirf class","Ek instance (object)","Decorator","Module"],a:1,e:"Instance method ko call karne ke liye class ka ek object (instance) chahiye."},
+ {q:"Inner class kya access kar sakti hai?",o:["Kuch nahi","Apni enclosing class ke members","Sirf built-in","Sirf global"],a:1,e:"Inner (nested) class apni enclosing class ke members access kar sakti hai."}
+];
+const quizBox=document.getElementById('quizBox');let answered=0,correct=0;
+function buildQuiz(){quizBox.innerHTML='';answered=0;correct=0;document.getElementById('score').style.display='none';quiz.forEach((item,qi)=>{const div=document.createElement('div');div.className='quizq';let opts='';item.o.forEach((op,oi)=>{opts+=`<label class="opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${op}</label>`;});div.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div>${opts}<div class="expl">💡 ${item.e}</div>`;quizBox.appendChild(div);});document.querySelectorAll('.opt').forEach(opt=>{opt.addEventListener('click',()=>{const qi=+opt.dataset.q,oi=+opt.dataset.o,parent=opt.closest('.quizq');if(parent.classList.contains('answered'))return;parent.classList.add('answered');parent.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));const ans=quiz[qi].a;parent.querySelector(`.opt[data-o="${ans}"]`).classList.add('correct');if(oi===ans)correct++;else opt.classList.add('wrong');answered++;if(answered===quiz.length){const s=document.getElementById('score');s.style.display='block';s.textContent=`🎯 Score: ${correct} / ${quiz.length}  —  ${correct>=8?'Shabaash! 🔥':correct>=5?'Theek hai, thoda aur revise karo 📘':'Dobara padho, ho jayega! 💪'}`;}});});}
+function resetQuiz(){buildQuiz();document.getElementById('quiz').scrollIntoView();}
+buildQuiz();
+document.addEventListener('keydown',(e)=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}});
+</script>
+</body>
+</html>

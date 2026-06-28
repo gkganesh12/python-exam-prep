@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Exam Prep — All Chapters (Hinglish)</title>
+<style>
+  :root{
+    --bg:#0f1226; --card:#1c2143; --card2:#232a52; --txt:#e8ebff; --muted:#a3a9d4;
+    --accent:#7c5cff; --accent2:#37e0c2; --ok:#3ddc84; --border:#2c3463;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6ff; --card:#ffffff; --card2:#eef1ff; --txt:#161a36; --muted:#5a6190;
+    --accent:#6a3df0; --accent2:#0f9b87; --border:#dfe3ff; --shadow:0 8px 24px rgba(80,80,160,.12);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;color:var(--txt);
+    background:
+      radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.22),transparent),
+      radial-gradient(700px 400px at 0% 10%,rgba(55,224,194,.12),transparent),
+      var(--bg);
+    min-height:100vh;transition:.25s;
+  }
+  .top{max-width:1050px;margin:0 auto;padding:20px;display:flex;align-items:center;gap:14px}
+  .brand{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:1.1rem}
+  .brand .py{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .top .sp{flex:1}
+  .tbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1.15rem;display:grid;place-items:center}
+  .tbtn:hover{border-color:var(--accent)}
+  .hero{max-width:1050px;margin:0 auto;padding:14px 20px 6px;text-align:center}
+  .hero h1{font-size:2.1rem;margin:8px 0 8px;line-height:1.2}
+  .hero h1 .g{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:620px;margin:0 auto}
+  .overall{max-width:1050px;margin:22px auto 0;padding:0 20px}
+  .obar{height:10px;border-radius:30px;background:var(--card);border:1px solid var(--border);overflow:hidden}
+  .ofill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.5s}
+  .olabel{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+  .grid{max-width:1050px;margin:24px auto 60px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+  .chap{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;
+    box-shadow:var(--shadow);text-decoration:none;color:var(--txt);display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s,border-color .18s;position:relative;overflow:hidden;
+  }
+  .chap::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.9}
+  .chap.ready:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .chap.soon{opacity:.72;cursor:default}
+  .chead{display:flex;align-items:center;gap:14px}
+  .cnum{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:#fff;flex-shrink:0}
+  .soon .cnum{background:var(--card2);color:var(--muted)}
+  .ctitle{font-weight:700;font-size:1.06rem;line-height:1.25}
+  .csub{font-size:.82rem;color:var(--muted);margin-top:2px}
+  .ctags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.72rem;padding:4px 10px;border-radius:20px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  .cbar{height:7px;border-radius:20px;background:var(--card2);overflow:hidden;border:1px solid var(--border)}
+  .cfill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+  .status{font-size:.78rem;font-weight:600}
+  .status.r{color:var(--ok)} .status.s{color:var(--muted)}
+  .go{font-size:.85rem;font-weight:700;color:var(--accent2)}
+  .soon .go{color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 20px 50px}
+  @media(max-width:520px){
+    .hero h1{font-size:1.6rem}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .top{padding:16px}
+    .cnum{width:42px;height:42px;font-size:1.15rem}
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><span class="dot">🐍</span><span><span class="py">Python</span> Exam Prep</span></div>
+    <div class="sp"></div>
+    <button class="tbtn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+
+  <section class="hero">
+    <h1>Your <span class="g">Hinglish</span> Study Hub 📚</h1>
+    <p>Saare chapters ek jagah. Kisi bhi chapter par tap karke padhna shuru karo — notes, code aur quiz sab andar hai. Progress apne aap save hota hai.</p>
+  </section>
+
+  <div class="overall">
+    <div class="obar"><div class="ofill" id="ofill"></div></div>
+    <div class="olabel" id="olabel">Overall progress</div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>Made for exam prep • Tap a chapter to begin • All the best, padhte raho! ✓</footer>
+
+<script>
+const chapters=[
+  {n:1,file:"chapter1.html",title:"Working with Files",sub:"File handling, modes, os, zipfile",icon:"🗂️",tags:["11 questions","Files"],ready:true,total:11,key:"pyfiles_done"},
+  {n:2,file:"chapter2.html",title:"Regular Expressions & Threads",sub:"Threads, lock, deadlock, RegEx",icon:"🧵",tags:["10 questions","Threads + RegEx"],ready:true,total:10,key:"ch2_done"},
+  {n:3,file:"chapter3.html",title:"Classes & Objects",sub:"OOP, self, constructor, namespaces, methods",icon:"🧩",tags:["10 questions","OOP"],ready:true,total:10,key:"ch3_done"},
+  {n:4,file:"chapter4.html",title:"Inheritance & Polymorphism",sub:"super(), MRO, overloading, overriding",icon:"🧬",tags:["10 questions","Inheritance"],ready:true,total:10,key:"ch4_done"},
+  {n:5,file:"chapter5.html",title:"GUI Programming",sub:"Tkinter, widgets, geometry management",icon:"🖥️",tags:["10 questions","Tkinter"],ready:true,total:10,key:"ch5_done"}
+];
+function load(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):{};}catch(e){return {};}}
+const grid=document.getElementById('grid');
+let doneSum=0,totalSum=0;
+chapters.forEach(c=>{
+  const d=load(c.key);
+  const n=Object.values(d).filter(Boolean).length;
+  const pct=c.total?Math.round(n/c.total*100):0;
+  if(c.ready){doneSum+=n;totalSum+=c.total;}
+  const tags=c.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  const a=document.createElement(c.ready?'a':'div');
+  a.className='chap '+(c.ready?'ready':'soon');
+  if(c.ready)a.href=c.file;
+  a.innerHTML=`
+    <div class="chead">
+      <div class="cnum">${c.ready?c.n:c.icon}</div>
+      <div><div class="ctitle">Ch ${c.n} · ${c.title}</div><div class="csub">${c.sub}</div></div>
+    </div>
+    <div class="ctags">${tags}</div>
+    ${c.ready?`<div class="cbar"><div class="cfill" style="width:${pct}%"></div></div>`:''}
+    <div class="cfoot">
+      <span class="status ${c.ready?'r':'s'}">${c.ready?(n+' / '+c.total+' done'):'Coming soon'}</span>
+      <span class="go">${c.ready?'Open →':'🔒'}</span>
+    </div>`;
+  grid.appendChild(a);
+});
+const opct=totalSum?Math.round(doneSum/totalSum*100):0;
+document.getElementById('ofill').style.width=opct+'%';
+document.getElementById('olabel').textContent=`Overall: ${doneSum} / ${totalSum} topics revised (${opct}%) across ready chapters`;
+
+const themeBtn=document.getElementById('themeBtn');
+let theme='dark';try{theme=JSON.parse(localStorage.getItem('study_theme'))||'dark';}catch(e){}
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);themeBtn.textContent=theme==='dark'?'🌙':'☀️';}
+applyTheme();
+themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('study_theme',JSON.stringify(theme));}catch(e){}applyTheme();};
+</script>
+</body>
+</html>

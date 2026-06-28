@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5: GUI Programming (Tkinter) — Hinglish Exam Prep</title>
+<style>
+  :root{--bg:#0f1226;--bg2:#161a36;--card:#1c2143;--card2:#232a52;--txt:#e8ebff;--muted:#a3a9d4;--accent:#7c5cff;--accent2:#37e0c2;--code-bg:#0c0f22;--code-kw:#ff79c6;--code-str:#37e0c2;--code-com:#6b7299;--code-fn:#82aaff;--code-num:#ffb86c;--ok:#3ddc84;--warn:#ffb347;--border:#2c3463;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  html[data-theme="light"]{--bg:#f4f6ff;--bg2:#fff;--card:#fff;--card2:#eef1ff;--txt:#161a36;--muted:#5a6190;--accent:#6a3df0;--accent2:#0f9b87;--code-bg:#0c0f22;--border:#dfe3ff;--shadow:0 8px 24px rgba(80,80,160,.12)}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent),var(--bg);color:var(--txt);line-height:1.65;transition:.25s}
+  a{color:var(--accent2)}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(15,18,38,.95),rgba(15,18,38,.78));border-bottom:1px solid var(--border)}
+  html[data-theme="light"] header{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82))}
+  .head-inner{max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .logo .py{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:1rem}
+  .head-spacer{flex:1}
+  .search{flex:1;min-width:180px;max-width:340px;position:relative}
+  .search input{width:100%;padding:9px 14px 9px 38px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--txt);font-size:.92rem;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+  .tbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+  .tbtn:hover{border-color:var(--accent)}
+  .backlink{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;text-decoration:none;color:var(--txt);font-size:1.2rem;flex-shrink:0}
+  .backlink:hover{border-color:var(--accent);color:var(--accent)}
+  .progress-wrap{max-width:1150px;margin:0 auto;padding:0 20px 12px}
+  .progress-bar{height:8px;border-radius:30px;background:var(--card);overflow:hidden;border:1px solid var(--border)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.4s}
+  .progress-label{font-size:.78rem;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}
+  .hero{max-width:1150px;margin:0 auto;padding:26px 20px 6px}
+  .hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.25}
+  .hero p{margin:0;color:var(--muted);max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:.74rem;padding:5px 11px;border-radius:30px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  .wrap{max-width:1150px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+  nav.toc{position:sticky;top:140px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;max-height:78vh;overflow:auto}
+  nav.toc h3{margin:6px 8px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  nav.toc a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:.86rem;margin-bottom:2px}
+  nav.toc a:hover{background:var(--card2)}
+  nav.toc a.active{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(55,224,194,.12))}
+  nav.toc a .num{width:22px;height:22px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+  nav.toc a.done .num{background:var(--ok);color:#06310f}
+  main{min-width:0}
+  .qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .qhead{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .qhead:hover{background:var(--card2)}
+  .qnum{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+  .qtitle{flex:1;font-weight:700;font-size:1.04rem}
+  .qtoggle{font-size:1.3rem;color:var(--muted);transition:.3s}
+  .qcard.open .qtoggle{transform:rotate(45deg)}
+  .qbody{display:none;padding:2px 20px 22px;border-top:1px solid var(--border)}
+  .qcard.open .qbody{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .qbody h4{margin:18px 0 8px;font-size:1rem;color:var(--accent2)}
+  .qbody p{margin:8px 0}
+  .hi{color:var(--txt)}.term{color:var(--accent);font-weight:700}
+  .note{border-left:4px solid var(--accent);background:var(--card2);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.92rem}
+  .note.tip{border-color:var(--accent2)}.note.warn{border-color:var(--warn)}.note b{color:var(--txt)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+  table.modes{width:100%;border-collapse:collapse;font-size:.9rem;min-width:440px}
+  table.modes th,table.modes td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  table.modes th{background:var(--card2)}
+  table.modes td code{background:var(--code-bg);color:var(--code-str);padding:2px 8px;border-radius:6px;font-weight:700}
+  .codebox{position:relative;margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .codebar{display:flex;align-items:center;justify-content:space-between;background:#070a18;padding:7px 12px;font-size:.74rem;color:var(--code-com)}
+  .codebar .dots{display:flex;gap:6px}
+  .codebar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .codebar .dots i:nth-child(1){background:#ff5f56}.codebar .dots i:nth-child(2){background:#ffbd2e}.codebar .dots i:nth-child(3){background:#27c93f}
+  .copybtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.72rem}
+  .copybtn:hover{color:var(--txt);border-color:var(--accent2)}
+  pre{margin:0;padding:14px 16px;background:var(--code-bg);overflow:auto;font-size:.86rem;line-height:1.6}
+  code,pre{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  pre .kw{color:var(--code-kw)}pre .str{color:var(--code-str)}pre .com{color:var(--code-com);font-style:italic}
+  pre .fn{color:var(--code-fn)}pre .num{color:var(--code-num)}pre .out{color:#7fdcff}
+  .donebar{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);flex-wrap:wrap}
+  .donebtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--txt);cursor:pointer;font-weight:600;font-size:.88rem}
+  .donebtn:hover{border-color:var(--ok)}
+  .donebtn.done{background:var(--ok);color:#06310f;border-color:var(--ok)}
+  .examq{font-size:.78rem;color:var(--muted);font-style:italic}
+  .quiz{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-top:30px}
+  .quiz h2{margin:0 0 4px}.quiz .qmeta{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .quizq{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card2)}
+  .quizq .qtext{font-weight:600;margin-bottom:10px}
+  .opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:9px;margin:7px 0;cursor:pointer;background:var(--card);transition:.15s;font-size:.92rem}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(61,220,132,.18);border-color:var(--ok)}
+  .opt.wrong{background:rgba(255,99,99,.16);border-color:#ff6363}
+  .opt.disabled{pointer-events:none;opacity:.92}
+  .expl{font-size:.85rem;color:var(--muted);margin-top:8px;display:none;border-left:3px solid var(--accent2);padding-left:10px}
+  .quizq.answered .expl{display:block}
+  .score{font-size:1.1rem;font-weight:700;text-align:center;padding:14px;border-radius:12px;background:var(--card2);margin-top:8px;display:none}
+  .resetq{margin-top:10px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 20px 50px}
+  .toTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);display:none;z-index:60}
+  .toTop.show{display:grid;place-items:center}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+  .miniBtn{font-size:.78rem;padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--txt);cursor:pointer}
+  .miniBtn:hover{border-color:var(--accent)}
+  .nores{display:none;text-align:center;padding:30px;color:var(--muted)}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr;gap:16px;padding:14px 14px 70px}nav.toc{position:static;max-height:none;order:-1;display:flex;gap:8px;overflow-x:auto;padding:10px;-webkit-overflow-scrolling:touch}nav.toc h3{display:none}nav.toc a{flex:0 0 auto;margin-bottom:0;font-size:.8rem;white-space:nowrap}nav.toc a span:last-child{max-width:120px;overflow:hidden;text-overflow:ellipsis}.hero h1{font-size:1.45rem}}
+  @media(max-width:600px){.head-inner{padding:10px 12px;gap:9px}.logo span:last-child{font-size:.95rem}.search{order:3;flex-basis:100%;max-width:none}.progress-wrap{padding:0 12px 10px}.progress-label{font-size:.72rem}.progress-label span:last-child{display:none}.hero{padding:18px 14px 4px}.hero h1{font-size:1.25rem}.hero p{font-size:.9rem}.badge{font-size:.68rem;padding:4px 9px}.qhead{padding:14px 14px;gap:10px}.qnum{width:32px;height:32px;border-radius:9px;font-size:.92rem}.qtitle{font-size:.95rem}.qbody{padding:2px 14px 18px}.qbody h4{font-size:.93rem}pre{font-size:.78rem;padding:12px}.codebar{font-size:.68rem}table.modes{font-size:.8rem}table.modes th,table.modes td{padding:7px 8px}.quiz{padding:16px}.opt{font-size:.88rem;padding:9px 11px}.toTop{bottom:16px;right:16px;width:42px;height:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a class="backlink" href="index.html" title="All chapters">←</a>
+    <div class="logo"><span class="dot">🖥️</span><span><span class="py">Ch 5</span> · GUI / Tkinter</span></div>
+    <div class="head-spacer"></div>
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="search" type="text" placeholder="Search topic / keyword..."></div>
+    <button class="tbtn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="pfill"></div></div><div class="progress-label"><span id="ptext">0 of 10 topics done</span><span>Tip: mark topics as you revise ✓</span></div></div>
+</header>
+
+<section class="hero">
+  <h1>Chapter 5 — GUI Programming with Tkinter 🖥️</h1>
+  <p>GUI, Tkinter, geometry management aur saare main widgets (Button, Label, Entry, Canvas, CheckButton, RadioButton) — 10 questions ka <b class="hi">Hinglish</b> explanation, syntax + code ke saath. 💪</p>
+  <div class="badges"><span class="badge">10 Questions</span><span class="badge">Tkinter Widgets</span><span class="badge">Hinglish Notes</span><span class="badge">Copy-ready Code</span><span class="badge">Self Quiz</span></div>
+  <div class="controls"><button class="miniBtn" onclick="setAll(true)">＋ Expand all</button><button class="miniBtn" onclick="setAll(false)">－ Collapse all</button><button class="miniBtn" onclick="resetProgress()">↺ Reset progress</button><button class="miniBtn" onclick="document.getElementById('quiz').scrollIntoView()">📝 Jump to Quiz</button></div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" id="toc"><h3>Topics</h3></nav>
+  <main id="main">
+
+  <article class="qcard" id="q1" data-keys="gui graphical user interface advantages applications frameworks pyqt kivy tkinter">
+    <div class="qhead"><div class="qnum">1</div><div class="qtitle">What is GUI? Advantages &amp; applications</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. What is GUI? Explain its advantages and applications.</p>
+      <p><span class="term">GUI</span> = Graphical User Interface. Ye ek desktop app/interface hai jo user ko computer ke saath <b>visual tarike</b> se interact karne deta hai — sirf command-line typing ke bajaye buttons, boxes, menus, etc. Iska use desktops, laptops aur electronic devices me hota hai.</p>
+      <h4>Advantages</h4>
+      <p>Use karna <b>aasaan</b> hai (commands yaad karne ki zaroorat nahi), <b>visual &amp; attractive</b> hota hai, naye users ke liye friendly, aur tasks tezi se ho jaate hain (click karke).</p>
+      <h4>Applications (kahan use hota hai)</h4>
+      <p>Calculator (UI + functions), Text-editors aur IDEs (coding ke liye), games jaise Sudoku/Chess/Solitaire, web browsers (Chrome, Firefox, Edge), aur even ek <b>drone control</b> ka interface (buttons + live camera feed).</p>
+      <h4>Python GUI Frameworks</h4>
+      <p><b>PyQt</b> (Qt library binding), <b>Kivy</b> (OpenGL, 20+ widgets), <b>Jython</b> (Java access), <b>WxPython</b> (native apps), <b>PyGUI</b> (sabse lightweight), aur <b>Tkinter</b> (Python ka standard, simplest).</p>
+      <div class="note tip"><b>One-liner:</b> GUI = visual interface (buttons/menus) jisse user aasaani se computer use karta hai, bina commands type kiye.</div>
+      <div class="donebar"><button class="donebtn" data-q="q1">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q2" data-keys="tkinter features cross-platform standard gui tk pre-installed simple native pip install tk">
+    <div class="qhead"><div class="qnum">2</div><div class="qtitle">Tkinter &amp; its features</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Tkinter and its features.</p>
+      <p><span class="term">Tkinter</span> Python ka <b>standard GUI framework</b> hai jo <b>Tk</b> toolkit use karta hai. Simplicity aur graphical interface ke liye famous hai, open-source hai aur Python License ke under aata hai.</p>
+      <h4>Features</h4>
+      <p><b>Cross-platform:</b> Tkinter se bani apps Windows, Mac OS X aur Linux par chalti hain. <b>Native look:</b> visual components native system applications se bante hain, isliye app jis system par chale waisa hi dikhta hai. <b>Pre-installed:</b> Tkinter Python3 ke saath pehle se aata hai — alag install nahi karna padta. (Agar na ho to <code>pip install tk</code>.) <b>Simple:</b> seekhna aur use karna aasaan hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>install (agar zaroorat ho)</span><button class="copybtn">Copy</button></div>
+<pre>pip install tk</pre></div>
+      <div class="note tip"><b>Note:</b> Tkinter Python3 ke saath bundled aata hai. Prerequisites: Python installed + ek code editor.</div>
+      <div class="donebar"><button class="donebtn" data-q="q2">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q3" data-keys="steps basic gui tkinter Tk title label pack mainloop window program flow">
+    <div class="qhead"><div class="qnum">3</div><div class="qtitle">Steps to create a basic GUI (with program)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the steps to create a basic GUI in Tkinter with a suitable program.</p>
+      <h4>Steps (flow)</h4>
+      <p><b>1.</b> Tkinter module <b>import</b> karo. <b>2.</b> <code>tkinter.Tk()</code> se window manager initialize karo — ye ek blank window banata hai (close/maximize/minimize buttons ke saath). <b>3.</b> (Optional) <code>window.title()</code> se window ka title set karo. <b>4.</b> <code>Label</code> widget se window me text daalo. <b>5.</b> <code>pack()</code> (geometry management) se widget ko display karo. <b>6.</b> <code>mainloop()</code> se window ko tab tak dikhao jab tak user khud band na kare (ye ek infinite loop chalata hai).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>basic_gui.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> tkinter
+window = tkinter.<span class="fn">Tk</span>()                 <span class="com"># window manager</span>
+<span class="com"># window ka title set karo</span>
+window.<span class="fn">title</span>(<span class="str">"GUI"</span>)
+<span class="com"># pack window me object dikhata hai</span>
+label = tkinter.<span class="fn">Label</span>(window, text=<span class="str">"Hello i am TYBBA(CA) Student"</span>).<span class="fn">pack</span>()
+window.<span class="fn">mainloop</span>()                    <span class="com"># window display loop</span></pre></div>
+      <div class="note tip"><b>Yaad rakho 6 steps:</b> import → Tk() → title() → Label → pack() → mainloop(). Sabse important: <code>mainloop()</code> ke bina window dikhega hi nahi.</div>
+      <div class="donebar"><button class="donebtn" data-q="q3">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q4" data-keys="geometry management pack grid place difference table block row column position">
+    <div class="qhead"><div class="qnum">4</div><div class="qtitle">Geometry Management — pack() vs grid() vs place()</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Geometry Management in Tkinter. Differentiate between pack(), grid(), and place().</p>
+      <p><span class="term">Geometry Management</span> widgets ko parent window me <b>arrange/organize</b> karne ka tarika hai. Tkinter 3 geometry managers deta hai: <b>pack</b>, <b>grid</b>, aur <b>place</b>.</p>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Method</th><th>Kaise arrange karta hai</th></tr>
+        <tr><td><code>pack()</code></td><td>Widgets ko <b>blocks</b> me arrange karta hai (top/bottom/left/right side par). Simple layouts ke liye.</td></tr>
+        <tr><td><code>grid()</code></td><td>Widgets ko <b>table-like</b> structure me (rows aur columns) arrange karta hai. Forms ke liye best.</td></tr>
+        <tr><td><code>place()</code></td><td>Widgets ko <b>specific x/y position</b> par exactly rakhta hai. Full control ke liye.</td></tr>
+      </table></div>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>geometry.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="fn">Button</span>(root, text=<span class="str">"A"</span>).<span class="fn">pack</span>()                 <span class="com"># block me</span>
+<span class="fn">Button</span>(root, text=<span class="str">"B"</span>).<span class="fn">grid</span>(row=<span class="num">0</span>, column=<span class="num">1</span>)  <span class="com"># table me</span>
+<span class="fn">Button</span>(root, text=<span class="str">"C"</span>).<span class="fn">place</span>(x=<span class="num">50</span>, y=<span class="num">80</span>)     <span class="com"># exact position</span></pre></div>
+      <div class="note warn"><b>Dhyan:</b> Ek hi parent window me <code>pack()</code> aur <code>grid()</code> ko mix mat karo — error aata hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q4">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q5" data-keys="button widget syntax example command destroy options activebackground stop">
+    <div class="qhead"><div class="qnum">5</div><div class="qtitle">Button widget — syntax &amp; example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Button widget with syntax and example.</p>
+      <p><span class="term">Button</span> widget application me ek clickable button add karta hai. Click hone par koi function (<code>command</code>) chalta hai.</p>
+      <p><b>Syntax:</b> <code>w = Button(master, option=value)</code> — yahan <code>master</code> parent window hai.</p>
+      <p><b>Common options:</b> <code>activebackground</code>, <code>activeforeground</code>, <code>bg</code>, <code>command</code> (function call), <code>font</code>, <code>image</code>, <code>width</code>, <code>height</code>.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>button.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> tkinter <span class="kw">import</span> *
+r = <span class="fn">Tk</span>()
+button = <span class="fn">Button</span>(r, text=<span class="str">'Stop'</span>, width=<span class="num">25</span>, command=r.destroy)
+button.<span class="fn">pack</span>()
+r.<span class="fn">mainloop</span>()
+<span class="com"># 'Stop' button click karne par window band ho jati hai</span></pre></div>
+      <div class="note tip"><b>Key option:</b> <code>command</code> = button click par konsa function chale. Yahan <code>r.destroy</code> window close karta hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q5">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q6" data-keys="label widget syntax example display box text image">
+    <div class="qhead"><div class="qnum">6</div><div class="qtitle">Label widget — syntax &amp; example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Label widget with syntax and example.</p>
+      <p><span class="term">Label</span> widget ek display box hai jisme aap <b>text ya image</b> dikha sakte ho. Ye single-line caption deta hai aur code se kabhi bhi update ho sakta hai.</p>
+      <p><b>Syntax:</b> <code>w = Label(master, option=value)</code></p>
+      <p><b>Common options:</b> <code>bg</code>, <code>fg</code>, <code>font</code>, <code>image</code>, <code>width</code>, <code>height</code>, <code>text</code>.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>label.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> tkinter <span class="kw">import</span> *
+root = <span class="fn">Tk</span>()
+w = <span class="fn">Label</span>(root, text=<span class="str">"Hello i am tybba(ca) student"</span>)
+w.<span class="fn">pack</span>()
+root.<span class="fn">mainloop</span>()</pre></div>
+      <div class="note tip"><b>Yaad:</b> Label = sirf dikhane ke liye text/image (user edit nahi kar sakta).</div>
+      <div class="donebar"><button class="donebtn" data-q="q6">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q7" data-keys="entry widget syntax example single line text input field first name last name">
+    <div class="qhead"><div class="qnum">7</div><div class="qtitle">Entry widget — syntax &amp; example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Entry widget with syntax and example.</p>
+      <p><span class="term">Entry</span> widget user se <b>single-line text input</b> lene ke liye use hota hai. (Multi-line input ke liye <code>Text</code> widget hota hai.)</p>
+      <p><b>Syntax:</b> <code>w = Entry(master, option=value)</code></p>
+      <p><b>Common options:</b> <code>bd</code>, <code>bg</code>, <code>cursor</code>, <code>command</code>, <code>highlightcolor</code>, <code>width</code>, <code>height</code>.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>entry.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> tkinter <span class="kw">import</span> *
+master = <span class="fn">Tk</span>()
+<span class="fn">Label</span>(master, text=<span class="str">'First Name'</span>).<span class="fn">grid</span>(row=<span class="num">0</span>)
+<span class="fn">Label</span>(master, text=<span class="str">'Last Name'</span>).<span class="fn">grid</span>(row=<span class="num">1</span>)
+e1 = <span class="fn">Entry</span>(master)
+e2 = <span class="fn">Entry</span>(master)
+e1.<span class="fn">grid</span>(row=<span class="num">0</span>, column=<span class="num">1</span>)
+e2.<span class="fn">grid</span>(row=<span class="num">1</span>, column=<span class="num">1</span>)
+master.<span class="fn">mainloop</span>()
+<span class="com"># First Name aur Last Name ke saath input boxes</span></pre></div>
+      <div class="note tip"><b>Yaad:</b> Entry = single-line input box. User yahan type karke values deta hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q7">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q8" data-keys="canvas widget syntax example draw shapes line arc oval rectangle graphics">
+    <div class="qhead"><div class="qnum">8</div><div class="qtitle">Canvas widget — syntax &amp; example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Canvas widget with syntax and example.</p>
+      <p><span class="term">Canvas</span> widget par hum <b>shapes draw</b> kar sakte hain — lines, ovals, arcs, polygons, rectangles aur complex graphics/text.</p>
+      <p><b>Syntax:</b> <code>w = Canvas(master, option=value)</code></p>
+      <p><b>Common options:</b> <code>bd</code>, <code>bg</code>, <code>cursor</code>, <code>highlightcolor</code>, <code>width</code>, <code>height</code>.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>canvas.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> tkinter <span class="kw">import</span> *
+top = <span class="fn">Tk</span>()
+top.<span class="fn">geometry</span>(<span class="str">"200x200"</span>)
+<span class="com"># ek simple canvas banao</span>
+c = <span class="fn">Canvas</span>(top, bg=<span class="str">"pink"</span>, height=<span class="str">"200"</span>, width=<span class="num">200</span>)
+line = c.<span class="fn">create_line</span>(<span class="num">108</span>, <span class="num">120</span>, <span class="num">320</span>, <span class="num">40</span>, fill=<span class="str">"green"</span>)
+arc  = c.<span class="fn">create_arc</span>(<span class="num">180</span>, <span class="num">150</span>, <span class="num">80</span>, <span class="num">210</span>, start=<span class="num">0</span>, extent=<span class="num">220</span>, fill=<span class="str">"red"</span>)
+oval = c.<span class="fn">create_oval</span>(<span class="num">80</span>, <span class="num">30</span>, <span class="num">140</span>, <span class="num">150</span>, fill=<span class="str">"blue"</span>)
+c.<span class="fn">pack</span>()
+top.<span class="fn">mainloop</span>()</pre></div>
+      <div class="note tip"><b>Yaad:</b> Canvas = drawing area. Methods: <code>create_line</code>, <code>create_arc</code>, <code>create_oval</code>, <code>create_rectangle</code>.</div>
+      <div class="donebar"><button class="donebtn" data-q="q8">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q9" data-keys="checkbutton widget syntax example multiple options toggle intvar male female grid">
+    <div class="qhead"><div class="qnum">9</div><div class="qtitle">CheckButton widget — syntax &amp; example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain CheckButton widget with syntax and example.</p>
+      <p><span class="term">CheckButton</span> user ko <b>ek se zyada options</b> select karne deta hai (toggle buttons / checkboxes). User ek time par <b>multiple</b> options choose kar sakta hai.</p>
+      <p><b>Syntax:</b> <code>w = Checkbutton(master, option=value)</code></p>
+      <p><b>Common options:</b> <code>Title</code>, <code>activebackground</code>, <code>activeforeground</code>, <code>bg</code>, <code>command</code>, <code>font</code>, <code>image</code>, <code>variable</code>.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>checkbutton.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> tkinter <span class="kw">import</span> *
+master = <span class="fn">Tk</span>()
+var1 = <span class="fn">IntVar</span>()
+<span class="fn">Checkbutton</span>(master, text=<span class="str">'male'</span>, variable=var1).<span class="fn">grid</span>(row=<span class="num">0</span>, sticky=W)
+var2 = <span class="fn">IntVar</span>()
+<span class="fn">Checkbutton</span>(master, text=<span class="str">'female'</span>, variable=var2).<span class="fn">grid</span>(row=<span class="num">1</span>, sticky=W)
+master.<span class="fn">mainloop</span>()
+<span class="com"># 'male' aur 'female' dono checkboxes — multiple select ho sakte</span></pre></div>
+      <div class="note tip"><b>Key:</b> Checkbutton me <b>multiple</b> options select ho sakte hain. Har ek ka apna <code>variable</code> (IntVar) hota hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q9">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q10" data-keys="radiobutton widget syntax example single option choose intvar value gfg mit">
+    <div class="qhead"><div class="qnum">10</div><div class="qtitle">RadioButton widget — syntax &amp; example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain RadioButton widget with syntax and example.</p>
+      <p><span class="term">RadioButton</span> user ko multi-choice options deta hai jisme se user <b>sirf ek</b> option choose kar sakta hai. (Checkbutton se ulta — wahan multiple chalte hain.)</p>
+      <p><b>Syntax:</b> <code>w = Radiobutton(master, option=value)</code></p>
+      <p><b>Common options:</b> <code>activebackground</code>, <code>activeforeground</code>, <code>bg</code>, <code>command</code>, <code>font</code>, <code>image</code>, <code>width</code>, <code>height</code>, <code>variable</code>, <code>value</code>.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>radiobutton.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> tkinter <span class="kw">import</span> *
+root = <span class="fn">Tk</span>()
+v = <span class="fn">IntVar</span>()
+<span class="fn">Radiobutton</span>(root, text=<span class="str">'GfG'</span>, variable=v, value=<span class="num">1</span>).<span class="fn">pack</span>(anchor=W)
+<span class="fn">Radiobutton</span>(root, text=<span class="str">'MIT'</span>, variable=v, value=<span class="num">2</span>).<span class="fn">pack</span>(anchor=W)
+<span class="fn">mainloop</span>()
+<span class="com"># 'GfG' ya 'MIT' me se sirf ek select ho sakta hai</span></pre></div>
+      <div class="note tip"><b>Difference:</b> RadioButton = sirf <b>ek</b> option (same <code>variable</code>, alag <code>value</code>). CheckButton = <b>multiple</b> options.</div>
+      <div class="donebar"><button class="donebtn" data-q="q10">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <div class="nores" id="nores">😕 Koi topic match nahi hua. Search clear karke try karo.</div>
+
+  <section class="quiz" id="quiz">
+    <h2>📝 Quick Self-Quiz</h2>
+    <div class="qmeta">10 MCQs — apni tayari check karo. Option par click karke answer dekho.</div>
+    <div id="quizBox"></div>
+    <div class="score" id="score"></div>
+    <button class="resetq" onclick="resetQuiz()">↺ Retry quiz</button>
+  </section>
+  </main>
+</div>
+
+<button class="toTop" id="toTop" title="Top par jao">↑</button>
+<footer>Chapter 5: GUI Programming (Tkinter) • <a href="index.html">← All Chapters</a> • Padhte raho ✓</footer>
+
+<script>
+const topics=[["q1","What is GUI"],["q2","Tkinter & Features"],["q3","Basic GUI Steps"],["q4","Geometry Management"],["q5","Button"],["q6","Label"],["q7","Entry"],["q8","Canvas"],["q9","CheckButton"],["q10","RadioButton"]];
+const toc=document.getElementById('toc');
+topics.forEach((t,i)=>{const a=document.createElement('a');a.href='#'+t[0];a.dataset.target=t[0];a.innerHTML=`<span class="num">${i+1}</span><span>${t[1]}</span>`;a.onclick=(e)=>{e.preventDefault();openCard(t[0],true);};toc.appendChild(a);});
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let done=load('ch5_done',{});
+function openCard(id,scroll){const c=document.getElementById(id);c.classList.add('open');if(scroll){window.scrollTo({top:c.offsetTop-110,behavior:'smooth'});}}
+document.querySelectorAll('.qhead').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+function setAll(open){document.querySelectorAll('.qcard').forEach(c=>c.classList.toggle('open',open));}
+document.querySelectorAll('.copybtn').forEach(btn=>{btn.addEventListener('click',(e)=>{e.stopPropagation();const pre=btn.closest('.codebox').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='✓ Copied';setTimeout(()=>btn.textContent=o,1300);}).catch(()=>{btn.textContent='Ctrl+C';});});});
+function refreshDone(){let n=0;document.querySelectorAll('.donebtn').forEach(b=>{const q=b.dataset.q;if(done[q]){b.classList.add('done');b.textContent='✓ Revised';n++;}else{b.classList.remove('done');b.textContent='○ Mark as revised';}});document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.target]));const pct=Math.round(n/10*100);document.getElementById('pfill').style.width=pct+'%';document.getElementById('ptext').textContent=`${n} of 10 topics done (${pct}%)`;}
+document.querySelectorAll('.donebtn').forEach(b=>{b.addEventListener('click',(e)=>{e.stopPropagation();const q=b.dataset.q;done[q]=!done[q];save('ch5_done',done);refreshDone();});});
+function resetProgress(){done={};save('ch5_done',done);refreshDone();}
+refreshDone();
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let any=false;document.querySelectorAll('.qcard').forEach(c=>{const txt=(c.dataset.keys+' '+c.innerText).toLowerCase();const show=q===''||txt.includes(q);c.style.display=show?'':'none';if(show&&q!=='')c.classList.add('open');if(show)any=true;});document.getElementById('nores').style.display=any?'none':'block';});
+const themeBtn=document.getElementById('themeBtn');
+let theme=load('study_theme','dark');
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);themeBtn.textContent=theme==='dark'?'🌙':'☀️';}
+applyTheme();
+themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';save('study_theme',theme);applyTheme();};
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{toTop.classList.toggle('show',window.scrollY>500);let cur='';document.querySelectorAll('.qcard').forEach(c=>{if(window.scrollY>=c.offsetTop-150)cur=c.id;});document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.target===cur));});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const quiz=[
+ {q:"GUI ka full form?",o:["General User Input","Graphical User Interface","Global Unified Interface","Graphic Utility Index"],a:1,e:"GUI = Graphical User Interface."},
+ {q:"Tkinter Python ke saath kab aata hai?",o:["Alag download karna padta","Python3 ke saath pre-installed","Sirf Linux par","Kabhi nahi"],a:1,e:"Tkinter Python3 ke saath pehle se bundled aata hai."},
+ {q:"Window ko display karne ke liye konsa method zaroori hai?",o:["title()","pack()","mainloop()","Tk()"],a:2,e:"mainloop() window ko dikhata hai aur infinite loop chalata hai."},
+ {q:"grid() widgets ko kaise arrange karta hai?",o:["Blocks me","Rows aur columns (table) me","Exact x/y par","Random"],a:1,e:"grid() table-like structure (rows & columns) me arrange karta hai."},
+ {q:"place() ka kaam?",o:["Block layout","Table layout","Specific x/y position par rakhna","Auto arrange"],a:2,e:"place() widget ko exact x/y position par rakhta hai."},
+ {q:"Button click par function chalane ke liye konsa option?",o:["text","command","bg","width"],a:1,e:"command option me wo function dete hain jo button click par chale."},
+ {q:"Single-line text input ke liye konsa widget?",o:["Label","Canvas","Entry","Text"],a:2,e:"Entry widget single-line text input ke liye hota hai."},
+ {q:"Shapes (line, oval, arc) draw karne ke liye?",o:["Label","Canvas","Button","Frame"],a:1,e:"Canvas widget par shapes draw karte hain (create_line, create_oval, etc.)."},
+ {q:"CheckButton me kitne options select ho sakte?",o:["Sirf ek","Multiple","Zero hi","Do tak hi"],a:1,e:"CheckButton se ek time par multiple options select ho sakte hain."},
+ {q:"RadioButton me user kitne option choose kar sakta hai?",o:["Sirf ek","Multiple","Saare","Koi nahi"],a:0,e:"RadioButton me user sirf ek option choose kar sakta hai."}
+];
+const quizBox=document.getElementById('quizBox');let answered=0,correct=0;
+function buildQuiz(){quizBox.innerHTML='';answered=0;correct=0;document.getElementById('score').style.display='none';quiz.forEach((item,qi)=>{const div=document.createElement('div');div.className='quizq';let opts='';item.o.forEach((op,oi)=>{opts+=`<label class="opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${op}</label>`;});div.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div>${opts}<div class="expl">💡 ${item.e}</div>`;quizBox.appendChild(div);});document.querySelectorAll('.opt').forEach(opt=>{opt.addEventListener('click',()=>{const qi=+opt.dataset.q,oi=+opt.dataset.o,parent=opt.closest('.quizq');if(parent.classList.contains('answered'))return;parent.classList.add('answered');parent.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));const ans=quiz[qi].a;parent.querySelector(`.opt[data-o="${ans}"]`).classList.add('correct');if(oi===ans)correct++;else opt.classList.add('wrong');answered++;if(answered===quiz.length){const s=document.getElementById('score');s.style.display='block';s.textContent=`🎯 Score: ${correct} / ${quiz.length}  —  ${correct>=8?'Shabaash! 🔥':correct>=5?'Theek hai, thoda aur revise karo 📘':'Dobara padho, ho jayega! 💪'}`;}});});}
+function resetQuiz(){buildQuiz();document.getElementById('quiz').scrollIntoView();}
+buildQuiz();
+document.addEventListener('keydown',(e)=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}});
+</script>
+</body>
+</html>

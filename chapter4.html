@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4: Inheritance & Polymorphism — Hinglish Exam Prep</title>
+<style>
+  :root{--bg:#0f1226;--bg2:#161a36;--card:#1c2143;--card2:#232a52;--txt:#e8ebff;--muted:#a3a9d4;--accent:#7c5cff;--accent2:#37e0c2;--code-bg:#0c0f22;--code-kw:#ff79c6;--code-str:#37e0c2;--code-com:#6b7299;--code-fn:#82aaff;--code-num:#ffb86c;--ok:#3ddc84;--warn:#ffb347;--border:#2c3463;--shadow:0 10px 30px rgba(0,0,0,.35)}
+  html[data-theme="light"]{--bg:#f4f6ff;--bg2:#fff;--card:#fff;--card2:#eef1ff;--txt:#161a36;--muted:#5a6190;--accent:#6a3df0;--accent2:#0f9b87;--code-bg:#0c0f22;--border:#dfe3ff;--shadow:0 8px 24px rgba(80,80,160,.12)}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent),var(--bg);color:var(--txt);line-height:1.65;transition:.25s}
+  a{color:var(--accent2)}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(15,18,38,.95),rgba(15,18,38,.78));border-bottom:1px solid var(--border)}
+  html[data-theme="light"] header{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82))}
+  .head-inner{max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .logo .py{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:1rem}
+  .head-spacer{flex:1}
+  .search{flex:1;min-width:180px;max-width:340px;position:relative}
+  .search input{width:100%;padding:9px 14px 9px 38px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--txt);font-size:.92rem;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+  .tbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+  .tbtn:hover{border-color:var(--accent)}
+  .backlink{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;text-decoration:none;color:var(--txt);font-size:1.2rem;flex-shrink:0}
+  .backlink:hover{border-color:var(--accent);color:var(--accent)}
+  .progress-wrap{max-width:1150px;margin:0 auto;padding:0 20px 12px}
+  .progress-bar{height:8px;border-radius:30px;background:var(--card);overflow:hidden;border:1px solid var(--border)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.4s}
+  .progress-label{font-size:.78rem;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}
+  .hero{max-width:1150px;margin:0 auto;padding:26px 20px 6px}
+  .hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.25}
+  .hero p{margin:0;color:var(--muted);max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:.74rem;padding:5px 11px;border-radius:30px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  .wrap{max-width:1150px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+  nav.toc{position:sticky;top:140px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;max-height:78vh;overflow:auto}
+  nav.toc h3{margin:6px 8px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  nav.toc a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:.86rem;margin-bottom:2px}
+  nav.toc a:hover{background:var(--card2)}
+  nav.toc a.active{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(55,224,194,.12))}
+  nav.toc a .num{width:22px;height:22px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+  nav.toc a.done .num{background:var(--ok);color:#06310f}
+  main{min-width:0}
+  .qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .qhead{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .qhead:hover{background:var(--card2)}
+  .qnum{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+  .qtitle{flex:1;font-weight:700;font-size:1.04rem}
+  .qtoggle{font-size:1.3rem;color:var(--muted);transition:.3s}
+  .qcard.open .qtoggle{transform:rotate(45deg)}
+  .qbody{display:none;padding:2px 20px 22px;border-top:1px solid var(--border)}
+  .qcard.open .qbody{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .qbody h4{margin:18px 0 8px;font-size:1rem;color:var(--accent2)}
+  .qbody p{margin:8px 0}
+  .hi{color:var(--txt)}.term{color:var(--accent);font-weight:700}
+  .note{border-left:4px solid var(--accent);background:var(--card2);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.92rem}
+  .note.tip{border-color:var(--accent2)}.note.warn{border-color:var(--warn)}.note b{color:var(--txt)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+  table.modes{width:100%;border-collapse:collapse;font-size:.9rem;min-width:440px}
+  table.modes th,table.modes td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  table.modes th{background:var(--card2)}
+  table.modes td code{background:var(--code-bg);color:var(--code-str);padding:2px 8px;border-radius:6px;font-weight:700}
+  .codebox{position:relative;margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .codebar{display:flex;align-items:center;justify-content:space-between;background:#070a18;padding:7px 12px;font-size:.74rem;color:var(--code-com)}
+  .codebar .dots{display:flex;gap:6px}
+  .codebar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .codebar .dots i:nth-child(1){background:#ff5f56}.codebar .dots i:nth-child(2){background:#ffbd2e}.codebar .dots i:nth-child(3){background:#27c93f}
+  .copybtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.72rem}
+  .copybtn:hover{color:var(--txt);border-color:var(--accent2)}
+  pre{margin:0;padding:14px 16px;background:var(--code-bg);overflow:auto;font-size:.86rem;line-height:1.6}
+  code,pre{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  pre .kw{color:var(--code-kw)}pre .str{color:var(--code-str)}pre .com{color:var(--code-com);font-style:italic}
+  pre .fn{color:var(--code-fn)}pre .num{color:var(--code-num)}pre .out{color:#7fdcff}
+  .donebar{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);flex-wrap:wrap}
+  .donebtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--txt);cursor:pointer;font-weight:600;font-size:.88rem}
+  .donebtn:hover{border-color:var(--ok)}
+  .donebtn.done{background:var(--ok);color:#06310f;border-color:var(--ok)}
+  .examq{font-size:.78rem;color:var(--muted);font-style:italic}
+  .quiz{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-top:30px}
+  .quiz h2{margin:0 0 4px}.quiz .qmeta{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .quizq{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card2)}
+  .quizq .qtext{font-weight:600;margin-bottom:10px}
+  .opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:9px;margin:7px 0;cursor:pointer;background:var(--card);transition:.15s;font-size:.92rem}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(61,220,132,.18);border-color:var(--ok)}
+  .opt.wrong{background:rgba(255,99,99,.16);border-color:#ff6363}
+  .opt.disabled{pointer-events:none;opacity:.92}
+  .expl{font-size:.85rem;color:var(--muted);margin-top:8px;display:none;border-left:3px solid var(--accent2);padding-left:10px}
+  .quizq.answered .expl{display:block}
+  .score{font-size:1.1rem;font-weight:700;text-align:center;padding:14px;border-radius:12px;background:var(--card2);margin-top:8px;display:none}
+  .resetq{margin-top:10px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 20px 50px}
+  .toTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);display:none;z-index:60}
+  .toTop.show{display:grid;place-items:center}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+  .miniBtn{font-size:.78rem;padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--txt);cursor:pointer}
+  .miniBtn:hover{border-color:var(--accent)}
+  .nores{display:none;text-align:center;padding:30px;color:var(--muted)}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr;gap:16px;padding:14px 14px 70px}nav.toc{position:static;max-height:none;order:-1;display:flex;gap:8px;overflow-x:auto;padding:10px;-webkit-overflow-scrolling:touch}nav.toc h3{display:none}nav.toc a{flex:0 0 auto;margin-bottom:0;font-size:.8rem;white-space:nowrap}nav.toc a span:last-child{max-width:120px;overflow:hidden;text-overflow:ellipsis}.hero h1{font-size:1.45rem}}
+  @media(max-width:600px){.head-inner{padding:10px 12px;gap:9px}.logo span:last-child{font-size:.95rem}.search{order:3;flex-basis:100%;max-width:none}.progress-wrap{padding:0 12px 10px}.progress-label{font-size:.72rem}.progress-label span:last-child{display:none}.hero{padding:18px 14px 4px}.hero h1{font-size:1.25rem}.hero p{font-size:.9rem}.badge{font-size:.68rem;padding:4px 9px}.qhead{padding:14px 14px;gap:10px}.qnum{width:32px;height:32px;border-radius:9px;font-size:.92rem}.qtitle{font-size:.95rem}.qbody{padding:2px 14px 18px}.qbody h4{font-size:.93rem}pre{font-size:.78rem;padding:12px}.codebar{font-size:.68rem}table.modes{font-size:.8rem}table.modes th,table.modes td{padding:7px 8px}.quiz{padding:16px}.opt{font-size:.88rem;padding:9px 11px}.toTop{bottom:16px;right:16px;width:42px;height:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a class="backlink" href="index.html" title="All chapters">←</a>
+    <div class="logo"><span class="dot">🧬</span><span><span class="py">Ch 4</span> · Inheritance</span></div>
+    <div class="head-spacer"></div>
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="search" type="text" placeholder="Search topic / keyword..."></div>
+    <button class="tbtn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="pfill"></div></div><div class="progress-label"><span id="ptext">0 of 10 topics done</span><span>Tip: mark topics as you revise ✓</span></div></div>
+</header>
+
+<section class="hero">
+  <h1>Chapter 4 — Inheritance &amp; Polymorphism 🧬</h1>
+  <p>Inheritance ke types, super(), MRO, polymorphism, overloading aur overriding — saare 10 questions ka <b class="hi">Hinglish</b> explanation, copy-ready code ke saath. 💪</p>
+  <div class="badges"><span class="badge">10 Questions</span><span class="badge">Inheritance</span><span class="badge">Polymorphism</span><span class="badge">Hinglish Notes</span><span class="badge">Self Quiz</span></div>
+  <div class="controls"><button class="miniBtn" onclick="setAll(true)">＋ Expand all</button><button class="miniBtn" onclick="setAll(false)">－ Collapse all</button><button class="miniBtn" onclick="resetProgress()">↺ Reset progress</button><button class="miniBtn" onclick="document.getElementById('quiz').scrollIntoView()">📝 Jump to Quiz</button></div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" id="toc"><h3>Topics</h3></nav>
+  <main id="main">
+
+  <article class="qcard" id="q1" data-keys="inheritance advantages code reusability parent child class derived base">
+    <div class="qhead"><div class="qnum">1</div><div class="qtitle">Inheritance &amp; its advantages</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. What is Inheritance? Explain its advantages.</p>
+      <p><span class="term">Inheritance</span> OOP ka important hissa hai. Ek <b>existing class</b> se nayi class banane ki suvidha deta hai — bilkul scratch se banane ki zaroorat nahi. Isse <b>code reusability</b> milti hai.</p>
+      <p>Inheritance me <b>child class (derived)</b> apne <b>parent class (base)</b> ke saare properties aur data members + functions ko access kar sakti hai. Child class parent ke functions ki apni specific implementation bhi de sakti hai (overriding).</p>
+      <h4>Advantages</h4>
+      <p>Pehla, <b>code reusability</b> — purana code dobara likhna nahi padta. Doosra, <b>kam code</b> me kaam ho jata hai. Teesra, existing class ko <b>extend</b> karke naye features add kar sakte hain. Chautha, code ki <b>maintainability</b> badhti hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>inheritance_basic.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Animal</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(self):
+        <span class="fn">print</span>(<span class="str">"Animal Speaking"</span>)
+
+<span class="kw">class</span> <span class="fn">Dog</span>(<span class="fn">Animal</span>):     <span class="com"># Dog ne Animal inherit kiya</span>
+    <span class="kw">def</span> <span class="fn">bark</span>(self):
+        <span class="fn">print</span>(<span class="str">"dog barking"</span>)
+
+d = <span class="fn">Dog</span>()
+d.<span class="fn">bark</span>()      <span class="com"># dog barking</span>
+d.<span class="fn">speak</span>()     <span class="com"># Animal Speaking (parent ka method)</span></pre></div>
+      <div class="donebar"><button class="donebtn" data-q="q1">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q2" data-keys="types inheritance single multilevel multiple hierarchical hybrid base derived">
+    <div class="qhead"><div class="qnum">2</div><div class="qtitle">Types of Inheritance (Single, Multilevel, Multiple, Hierarchical, Hybrid)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the types of Inheritance in Python with suitable examples.</p>
+      <h4>1. Single Inheritance</h4>
+      <p>Ek derived class <b>ek single parent class</b> se inherit karti hai. Sabse simple — code reuse + naye features.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>single.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Animal</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(self): <span class="fn">print</span>(<span class="str">"Animal Speaking"</span>)
+<span class="kw">class</span> <span class="fn">Dog</span>(<span class="fn">Animal</span>):
+    <span class="kw">def</span> <span class="fn">bark</span>(self): <span class="fn">print</span>(<span class="str">"dog barking"</span>)
+d = <span class="fn">Dog</span>(); d.<span class="fn">bark</span>(); d.<span class="fn">speak</span>()</pre></div>
+      <h4>2. Multilevel Inheritance</h4>
+      <p>Ek derived class doosri derived class se inherit karti hai — <b>chain</b> ban jati hai (child → grandfather wali relationship).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>multilevel.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Animal</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(self): <span class="fn">print</span>(<span class="str">"Animal Speaking"</span>)
+<span class="kw">class</span> <span class="fn">Dog</span>(<span class="fn">Animal</span>):
+    <span class="kw">def</span> <span class="fn">bark</span>(self): <span class="fn">print</span>(<span class="str">"dog barking"</span>)
+<span class="kw">class</span> <span class="fn">DogChild</span>(<span class="fn">Dog</span>):
+    <span class="kw">def</span> <span class="fn">eat</span>(self): <span class="fn">print</span>(<span class="str">"Eating bread..."</span>)
+d = <span class="fn">DogChild</span>(); d.<span class="fn">bark</span>(); d.<span class="fn">speak</span>(); d.<span class="fn">eat</span>()
+<span class="com"># Output: dog barking / Animal Speaking / Eating bread...</span></pre></div>
+      <h4>3. Multiple Inheritance</h4>
+      <p>Ek class <b>ek se zyada parent classes</b> se inherit karti hai. Saare base classes ke features derived class me aate hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>multiple.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Calculation1</span>:
+    <span class="kw">def</span> <span class="fn">Summation</span>(self,a,b): <span class="kw">return</span> a+b
+<span class="kw">class</span> <span class="fn">Calculation2</span>:
+    <span class="kw">def</span> <span class="fn">Multiplication</span>(self,a,b): <span class="kw">return</span> a*b
+<span class="kw">class</span> <span class="fn">Derived</span>(<span class="fn">Calculation1</span>, <span class="fn">Calculation2</span>):
+    <span class="kw">def</span> <span class="fn">Divide</span>(self,a,b): <span class="kw">return</span> a/b
+d = <span class="fn">Derived</span>()
+<span class="fn">print</span>(d.<span class="fn">Summation</span>(<span class="num">10</span>,<span class="num">20</span>))        <span class="com"># 30</span>
+<span class="fn">print</span>(d.<span class="fn">Multiplication</span>(<span class="num">10</span>,<span class="num">20</span>))   <span class="com"># 200</span>
+<span class="fn">print</span>(d.<span class="fn">Divide</span>(<span class="num">10</span>,<span class="num">20</span>))           <span class="com"># 0.5</span></pre></div>
+      <h4>4. Hierarchical Inheritance</h4>
+      <p><b>Ek single base class</b> se <b>ek se zyada derived classes</b> banti hain (ek parent, kai children).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>hierarchical.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Parent</span>:
+    <span class="kw">def</span> <span class="fn">func1</span>(self): <span class="fn">print</span>(<span class="str">"This function is in parent class."</span>)
+<span class="kw">class</span> <span class="fn">Child1</span>(<span class="fn">Parent</span>):
+    <span class="kw">def</span> <span class="fn">func2</span>(self): <span class="fn">print</span>(<span class="str">"This function is in child 1."</span>)
+<span class="kw">class</span> <span class="fn">Child2</span>(<span class="fn">Parent</span>):
+    <span class="kw">def</span> <span class="fn">func3</span>(self): <span class="fn">print</span>(<span class="str">"This function is in child 2."</span>)
+object1 = <span class="fn">Child1</span>(); object2 = <span class="fn">Child2</span>()
+object1.<span class="fn">func1</span>(); object1.<span class="fn">func2</span>()
+object2.<span class="fn">func1</span>(); object2.<span class="fn">func3</span>()</pre></div>
+      <h4>5. Hybrid Inheritance</h4>
+      <p>Do ya zyada types ke inheritance ka <b>combination</b> — jaise single + multilevel + multiple ek saath. Ek class alag-alag hierarchies se properties inherit kar sakti hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>hybrid.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">School</span>:
+    <span class="kw">def</span> <span class="fn">func1</span>(self): <span class="fn">print</span>(<span class="str">"This function is in school."</span>)
+<span class="kw">class</span> <span class="fn">Student1</span>(<span class="fn">School</span>):
+    <span class="kw">def</span> <span class="fn">func2</span>(self): <span class="fn">print</span>(<span class="str">"This function is in student 1."</span>)
+<span class="kw">class</span> <span class="fn">Student2</span>(<span class="fn">School</span>):
+    <span class="kw">def</span> <span class="fn">func3</span>(self): <span class="fn">print</span>(<span class="str">"This function is in student 2."</span>)
+<span class="kw">class</span> <span class="fn">Student3</span>(<span class="fn">Student1</span>, <span class="fn">School</span>):  <span class="com"># hybrid</span>
+    <span class="kw">def</span> <span class="fn">func4</span>(self): <span class="fn">print</span>(<span class="str">"This function is in student 3."</span>)
+obj = <span class="fn">Student3</span>(); obj.<span class="fn">func1</span>(); obj.<span class="fn">func2</span>()</pre></div>
+      <div class="note tip"><b>Yaad rakho:</b> Single=1 parent, Multilevel=chain, Multiple=kai parents, Hierarchical=1 parent kai children, Hybrid=mix.</div>
+      <div class="donebar"><button class="donebtn" data-q="q2">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q3" data-keys="default parameterized constructor init arguments self example">
+    <div class="qhead"><div class="qnum">3</div><div class="qtitle">Default &amp; Parameterized Constructor</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Default Constructor and Parameterized Constructor with examples.</p>
+      <p>Constructor (<code>__init__()</code>) object bante waqt data members ko initialize karta hai. Do types hote hain:</p>
+      <h4>Default Constructor</h4>
+      <p>Simple constructor jo <b>koi arguments nahi</b> leta — sirf ek argument <code>self</code> (instance ka reference).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>default_constructor.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">ABC</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):           <span class="com"># default constructor</span>
+        self.a = <span class="str">"hello I am tybba(ca) student"</span>
+    <span class="kw">def</span> <span class="fn">print_hello</span>(self):
+        <span class="fn">print</span>(self.a)
+
+obj = <span class="fn">ABC</span>()
+obj.<span class="fn">print_hello</span>()
+<span class="com"># Output: hello I am tybba(ca) student</span></pre></div>
+      <h4>Parameterized Constructor</h4>
+      <p>Jo constructor <b>parameters leta hai</b> wo parameterized constructor hai. Iska pehla argument <code>self</code> hota hai, baaki values programmer deta hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>parameterized_constructor.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Employee</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, salary):  <span class="com"># parameterized</span>
+        self.name = name
+        self.salary = salary
+
+e = <span class="fn">Employee</span>(<span class="str">"Priti"</span>, <span class="num">2500</span>)
+<span class="fn">print</span>(e.name, e.salary)   <span class="com"># Priti 2500</span></pre></div>
+      <div class="note tip"><b>Difference:</b> Default = sirf <code>self</code>, koi value nahi. Parameterized = <code>self</code> + extra parameters jisse object banate waqt values dete hain.</div>
+      <div class="donebar"><button class="donebtn" data-q="q3">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q4" data-keys="super function parent class temporary object advantages multiple inheritance proxy">
+    <div class="qhead"><div class="qnum">4</div><div class="qtitle">super() function &amp; its advantages</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the super() function and state its advantages.</p>
+      <p><span class="term">super()</span> function humein parent (super) class ke <b>temporary object</b> ko access karne deta hai, jisse hum parent ke methods/constructor call kar sakte hain bina base class ka naam likhe.</p>
+      <h4>Advantages</h4>
+      <p><b>Avoids explicit naming:</b> parent class ka naam baar-baar likhne ki zaroorat nahi — code maintainable. <b>Supports multiple inheritance:</b> single aur multiple dono me kaam karta hai. <b>Modularity &amp; reusability:</b> parent ke behavior ko extend/modify karna aasaan ho jata hai bina poora function dobara likhe.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>super_example.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Class</span>():
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, x):
+        <span class="fn">print</span>(x)
+
+<span class="kw">class</span> <span class="fn">SubClass</span>(<span class="fn">Class</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, x):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(x)   <span class="com"># parent ka constructor call</span>
+
+x = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+a = <span class="fn">SubClass</span>(x)
+<span class="com"># Output: [1, 2, 3, 4, 5]</span></pre></div>
+      <div class="note tip"><b>Yaad:</b> <code>super().__init__(...)</code> = parent ka constructor chalao. Base class ka naam nahi likhna padta.</div>
+      <div class="donebar"><button class="donebtn" data-q="q4">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q5" data-keys="mro method resolution order diamond c3 linearization depth first lookup">
+    <div class="qhead"><div class="qnum">5</div><div class="qtitle">Method Resolution Order (MRO)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. What is Method Resolution Order (MRO)? Explain with an example.</p>
+      <p><span class="term">MRO</span> = Method Resolution Order. Ye wo <b>order</b> hai jisme Python kisi method ko class hierarchy me dhoondhta hai. Jab multiple classes me same naam ka method ho, MRO decide karta hai konsa call hoga.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>mro_simple.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">A</span>:
+    <span class="kw">def</span> <span class="fn">rk</span>(self): <span class="fn">print</span>(<span class="str">"In class A"</span>)
+<span class="kw">class</span> <span class="fn">B</span>(<span class="fn">A</span>):
+    <span class="kw">def</span> <span class="fn">rk</span>(self): <span class="fn">print</span>(<span class="str">"In class B"</span>)
+r = <span class="fn">B</span>()
+r.<span class="fn">rk</span>()     <span class="com"># Output: In class B  (order: B -> A)</span></pre></div>
+      <h4>Diamond inheritance example</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>mro_diamond.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">A</span>:
+    <span class="kw">def</span> <span class="fn">rk</span>(self): <span class="fn">print</span>(<span class="str">"In class A"</span>)
+<span class="kw">class</span> <span class="fn">B</span>(<span class="fn">A</span>):
+    <span class="kw">def</span> <span class="fn">rk</span>(self): <span class="fn">print</span>(<span class="str">"In class B"</span>)
+<span class="kw">class</span> <span class="fn">C</span>(<span class="fn">A</span>):
+    <span class="kw">def</span> <span class="fn">rk</span>(self): <span class="fn">print</span>(<span class="str">"In class C"</span>)
+<span class="kw">class</span> <span class="fn">D</span>(<span class="fn">B</span>, <span class="fn">C</span>):
+    <span class="kw">pass</span>
+r = <span class="fn">D</span>()
+r.<span class="fn">rk</span>()
+<span class="com"># Lookup order: D -> B -> C -> A  (B me method mila, isliye "In class B")</span></pre></div>
+      <div class="note tip"><b>Important:</b> New-style classes <b>C3 Linearization</b> algorithm use karti hain. Diamond case me order: <code>D → B → C → A</code>.</div>
+      <div class="donebar"><button class="donebtn" data-q="q5">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q6" data-keys="polymorphism many forms len move car boat plane same method different objects">
+    <div class="qhead"><div class="qnum">6</div><div class="qtitle">Polymorphism — with examples</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Polymorphism in Python with suitable examples.</p>
+      <p><span class="term">Polymorphism</span> Greek words "poly" (many) + "morph" (form) se bana hai. Iska matlab — alag-alag objects ka <b>same function/method call</b> par apne-apne tarike se respond karna. Isse code flexible aur maintainable banta hai.</p>
+      <h4>Function Polymorphism — len()</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>poly_len.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="fn">print</span>(<span class="fn">len</span>(<span class="str">"Hello World!"</span>))                 <span class="com"># 12 (string)</span>
+<span class="fn">print</span>(<span class="fn">len</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]))                  <span class="com"># 4 (list)</span>
+<span class="fn">print</span>(<span class="fn">len</span>({<span class="str">"key1"</span>:<span class="str">"value1"</span>, <span class="str">"key2"</span>:<span class="str">"value2"</span>}))  <span class="com"># 2 (dict)</span></pre></div>
+      <h4>Class Polymorphism — same method name</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>poly_class.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Car</span>:
+    <span class="kw">def</span> <span class="fn">move</span>(self): <span class="fn">print</span>(<span class="str">"Drive!"</span>)
+<span class="kw">class</span> <span class="fn">Boat</span>:
+    <span class="kw">def</span> <span class="fn">move</span>(self): <span class="fn">print</span>(<span class="str">"Sail!"</span>)
+<span class="kw">class</span> <span class="fn">Plane</span>:
+    <span class="kw">def</span> <span class="fn">move</span>(self): <span class="fn">print</span>(<span class="str">"Fly!"</span>)
+
+vehicles = [<span class="fn">Car</span>(), <span class="fn">Boat</span>(), <span class="fn">Plane</span>()]
+<span class="kw">for</span> vehicle <span class="kw">in</span> vehicles:
+    vehicle.<span class="fn">move</span>()       <span class="com"># Drive! / Sail! / Fly!</span></pre></div>
+      <div class="note tip"><b>Simple:</b> ek hi naam ka method (jaise <code>move()</code> ya <code>len()</code>) alag-alag objects par alag behave karta hai = polymorphism.</div>
+      <div class="donebar"><button class="donebtn" data-q="q6">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q7" data-keys="duck typing dynamic type class methods len SpecialString behaves quacks">
+    <div class="qhead"><div class="qnum">7</div><div class="qtitle">Duck Typing — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Duck Typing with an example.</p>
+      <p><span class="term">Duck typing</span> ek concept hai dynamic languages (jaise Python) me, jahan object ki <b>type/class kam important</b> hai aur object ke <b>methods (behavior)</b> zyada important. Famous line: <i>"If it looks like a duck and quacks like a duck, it must be a duck."</i> Yaani agar object kisi type jaisa behave karta hai, to use waisa hi treat kar sakte hain — chahe uski actual class kuch bhi ho.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>duck_typing.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">SpecialString</span>:
+    <span class="kw">def</span> <span class="fn">__len__</span>(self):
+        <span class="kw">return</span> <span class="num">21</span>
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    string = <span class="fn">SpecialString</span>()
+    <span class="fn">print</span>(<span class="fn">len</span>(string))   <span class="com"># Output: 21</span></pre></div>
+      <p>Yahan <code>len()</code> function <code>SpecialString</code> ke <code>__len__</code> method ko call karta hai. Object ki type matter nahi karti — bas usme <code>__len__</code> hona chahiye. Yahi duck typing hai.</p>
+      <div class="note tip"><b>Benefits:</b> flexibility (alag objects interchangeably), simplicity, code reuse, aur easy prototyping.</div>
+      <div class="donebar"><button class="donebtn" data-q="q7">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q8" data-keys="operator overloading magic methods add lt point custom behavior special methods">
+    <div class="qhead"><div class="qnum">8</div><div class="qtitle">Operator Overloading — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Operator Overloading with an example.</p>
+      <p><span class="term">Operator overloading</span> se hum operators (jaise <code>+</code>, <code>&lt;</code>) ko user-defined objects ke liye <b>custom behavior</b> de sakte hain. Yaani operator ka matlab apne objects ke hisab se extend karna.</p>
+      <p>Iske liye class me <b>special (magic) methods</b> define karte hain jo us operator ke saath automatically call hote hain — jaise <code>+</code> ke liye <code>__add__</code>, <code>&lt;</code> ke liye <code>__lt__</code>.</p>
+      <h4>Example: + operator (__add__)</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>operator_add.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Point</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, x=<span class="num">0</span>, y=<span class="num">0</span>):
+        self.x = x
+        self.y = y
+    <span class="kw">def</span> <span class="fn">__add__</span>(self, other):
+        <span class="kw">return</span> <span class="fn">Point</span>(self.x + other.x, self.y + other.y)
+
+p1 = <span class="fn">Point</span>(<span class="num">1</span>, <span class="num">2</span>)
+p2 = <span class="fn">Point</span>(<span class="num">2</span>, <span class="num">3</span>)
+p3 = p1 + p2
+<span class="fn">print</span>((p3.x, p3.y))   <span class="com"># Output: (3, 5)</span></pre></div>
+      <h4>Example: &lt; operator (__lt__)</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>operator_lt.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, age):
+        self.name = name; self.age = age
+    <span class="kw">def</span> <span class="fn">__lt__</span>(self, other):
+        <span class="kw">return</span> self.age &lt; other.age
+
+p1 = <span class="fn">Person</span>(<span class="str">"Alice"</span>, <span class="num">20</span>)
+p2 = <span class="fn">Person</span>(<span class="str">"Bob"</span>, <span class="num">30</span>)
+<span class="fn">print</span>(p1 &lt; p2)   <span class="com"># True</span>
+<span class="fn">print</span>(p2 &lt; p1)   <span class="com"># False</span></pre></div>
+      <div class="note tip"><b>Yaad rakho:</b> <code>+</code> → <code>__add__</code>, <code>&lt;</code> → <code>__lt__</code>, <code>==</code> → <code>__eq__</code>. Ye magic/dunder methods hain.</div>
+      <div class="donebar"><button class="donebtn" data-q="q8">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q9" data-keys="method overloading same name different parameters default arguments variable length python">
+    <div class="qhead"><div class="qnum">9</div><div class="qtitle">Method Overloading in Python</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Method Overloading in Python.</p>
+      <p><span class="term">Method overloading</span> matlab ek class me <b>same naam ke multiple methods</b> jinke parameters alag ho (number ya type). Lekin Java/C++ ke unlike, Python <b>by default method overloading support nahi karta</b>. Hum ise <b>default parameters</b> ya <b>variable-length arguments</b> se achieve karte hain.</p>
+      <h4>Using Default Parameters</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>overload_default.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Example</span>:
+    <span class="kw">def</span> <span class="fn">add</span>(self, a=<span class="kw">None</span>, b=<span class="kw">None</span>, c=<span class="kw">None</span>):
+        <span class="kw">if</span> a <span class="kw">is not</span> <span class="kw">None</span> <span class="kw">and</span> b <span class="kw">is not</span> <span class="kw">None</span> <span class="kw">and</span> c <span class="kw">is not</span> <span class="kw">None</span>:
+            <span class="kw">return</span> a + b + c
+        <span class="kw">elif</span> a <span class="kw">is not</span> <span class="kw">None</span> <span class="kw">and</span> b <span class="kw">is not</span> <span class="kw">None</span>:
+            <span class="kw">return</span> a + b
+        <span class="kw">else</span>:
+            <span class="kw">return</span> a
+
+obj = <span class="fn">Example</span>()
+<span class="fn">print</span>(obj.<span class="fn">add</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>))   <span class="com"># 60</span>
+<span class="fn">print</span>(obj.<span class="fn">add</span>(<span class="num">10</span>, <span class="num">20</span>))       <span class="com"># 30</span></pre></div>
+      <div class="note tip"><b>Exam line:</b> "Python natively method overloading support nahi karta; default parameters ya *args se same effect milta hai."</div>
+      <div class="donebar"><button class="donebtn" data-q="q9">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="q10" data-keys="method overriding subclass same name parent redefine animal dog bank sbi icici">
+    <div class="qhead"><div class="qnum">10</div><div class="qtitle">Method Overriding — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Method Overriding with an example.</p>
+      <p><span class="term">Method overriding</span> matlab subclass (child) me parent class wale <b>same naam ka method</b> dobara define karna apni specific implementation ke saath. Jab child object se method call hota hai, to child wala version chalta hai (parent wala nahi).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>overriding_basic.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Animal</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(self): <span class="fn">print</span>(<span class="str">"speaking"</span>)
+<span class="kw">class</span> <span class="fn">Dog</span>(<span class="fn">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(self): <span class="fn">print</span>(<span class="str">"Barking"</span>)   <span class="com"># override</span>
+d = <span class="fn">Dog</span>()
+d.<span class="fn">speak</span>()    <span class="com"># Output: Barking</span></pre></div>
+      <h4>Real-life example (Bank interest rates)</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>overriding_bank.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">class</span> <span class="fn">Bank</span>:
+    <span class="kw">def</span> <span class="fn">getroi</span>(self): <span class="kw">return</span> <span class="num">10</span>
+<span class="kw">class</span> <span class="fn">SBI</span>(<span class="fn">Bank</span>):
+    <span class="kw">def</span> <span class="fn">getroi</span>(self): <span class="kw">return</span> <span class="num">7</span>
+<span class="kw">class</span> <span class="fn">ICICI</span>(<span class="fn">Bank</span>):
+    <span class="kw">def</span> <span class="fn">getroi</span>(self): <span class="kw">return</span> <span class="num">8</span>
+
+b1 = <span class="fn">Bank</span>(); b2 = <span class="fn">SBI</span>(); b3 = <span class="fn">ICICI</span>()
+<span class="fn">print</span>(<span class="str">"Bank Rate of interest:"</span>, b1.<span class="fn">getroi</span>())    <span class="com"># 10</span>
+<span class="fn">print</span>(<span class="str">"SBI Rate of interest:"</span>, b2.<span class="fn">getroi</span>())     <span class="com"># 7</span>
+<span class="fn">print</span>(<span class="str">"ICICI Rate of interest:"</span>, b3.<span class="fn">getroi</span>())   <span class="com"># 8</span></pre></div>
+      <div class="note warn"><b>Overloading vs Overriding:</b> Overloading = same class me same naam, alag parameters. Overriding = parent ke method ko child me redefine (same naam, same signature).</div>
+      <div class="donebar"><button class="donebtn" data-q="q10">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <div class="nores" id="nores">😕 Koi topic match nahi hua. Search clear karke try karo.</div>
+
+  <section class="quiz" id="quiz">
+    <h2>📝 Quick Self-Quiz</h2>
+    <div class="qmeta">10 MCQs — apni tayari check karo. Option par click karke answer dekho.</div>
+    <div id="quizBox"></div>
+    <div class="score" id="score"></div>
+    <button class="resetq" onclick="resetQuiz()">↺ Retry quiz</button>
+  </section>
+  </main>
+</div>
+
+<button class="toTop" id="toTop" title="Top par jao">↑</button>
+<footer>Chapter 4: Inheritance &amp; Polymorphism • <a href="index.html">← All Chapters</a> • Padhte raho ✓</footer>
+
+<script>
+const topics=[["q1","Inheritance"],["q2","Types of Inheritance"],["q3","Constructors"],["q4","super()"],["q5","MRO"],["q6","Polymorphism"],["q7","Duck Typing"],["q8","Operator Overloading"],["q9","Method Overloading"],["q10","Method Overriding"]];
+const toc=document.getElementById('toc');
+topics.forEach((t,i)=>{const a=document.createElement('a');a.href='#'+t[0];a.dataset.target=t[0];a.innerHTML=`<span class="num">${i+1}</span><span>${t[1]}</span>`;a.onclick=(e)=>{e.preventDefault();openCard(t[0],true);};toc.appendChild(a);});
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let done=load('ch4_done',{});
+function openCard(id,scroll){const c=document.getElementById(id);c.classList.add('open');if(scroll){window.scrollTo({top:c.offsetTop-110,behavior:'smooth'});}}
+document.querySelectorAll('.qhead').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+function setAll(open){document.querySelectorAll('.qcard').forEach(c=>c.classList.toggle('open',open));}
+document.querySelectorAll('.copybtn').forEach(btn=>{btn.addEventListener('click',(e)=>{e.stopPropagation();const pre=btn.closest('.codebox').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='✓ Copied';setTimeout(()=>btn.textContent=o,1300);}).catch(()=>{btn.textContent='Ctrl+C';});});});
+function refreshDone(){let n=0;document.querySelectorAll('.donebtn').forEach(b=>{const q=b.dataset.q;if(done[q]){b.classList.add('done');b.textContent='✓ Revised';n++;}else{b.classList.remove('done');b.textContent='○ Mark as revised';}});document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.target]));const pct=Math.round(n/10*100);document.getElementById('pfill').style.width=pct+'%';document.getElementById('ptext').textContent=`${n} of 10 topics done (${pct}%)`;}
+document.querySelectorAll('.donebtn').forEach(b=>{b.addEventListener('click',(e)=>{e.stopPropagation();const q=b.dataset.q;done[q]=!done[q];save('ch4_done',done);refreshDone();});});
+function resetProgress(){done={};save('ch4_done',done);refreshDone();}
+refreshDone();
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let any=false;document.querySelectorAll('.qcard').forEach(c=>{const txt=(c.dataset.keys+' '+c.innerText).toLowerCase();const show=q===''||txt.includes(q);c.style.display=show?'':'none';if(show&&q!=='')c.classList.add('open');if(show)any=true;});document.getElementById('nores').style.display=any?'none':'block';});
+const themeBtn=document.getElementById('themeBtn');
+let theme=load('study_theme','dark');
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);themeBtn.textContent=theme==='dark'?'🌙':'☀️';}
+applyTheme();
+themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';save('study_theme',theme);applyTheme();};
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{toTop.classList.toggle('show',window.scrollY>500);let cur='';document.querySelectorAll('.qcard').forEach(c=>{if(window.scrollY>=c.offsetTop-150)cur=c.id;});document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.target===cur));});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const quiz=[
+ {q:"Inheritance ka main fayda kya hai?",o:["Code slow hota hai","Code reusability","Memory badhti hai","Classes delete hoti"],a:1,e:"Inheritance existing class se nayi class banake code reusability deta hai."},
+ {q:"Multilevel inheritance kya hai?",o:["Ek parent kai children","Derived class doosri derived se inherit (chain)","Kai parents ek child","Koi inheritance nahi"],a:1,e:"Multilevel = ek derived class doosri derived class se inherit karti hai (chain)."},
+ {q:"Hierarchical inheritance me?",o:["Ek base, kai derived classes","Kai base, ek derived","Chain","Mix of types"],a:0,e:"Hierarchical = ek single base class se kai derived classes."},
+ {q:"Default constructor kya leta hai?",o:["Kai parameters","Sirf self, koi arg nahi","cls","Do values"],a:1,e:"Default constructor sirf self leta hai, koi extra argument nahi."},
+ {q:"super() ka kaam?",o:["Object delete","Parent class ke methods/constructor access","Loop chalana","File kholna"],a:1,e:"super() parent class ka temporary object deta hai jisse uske methods call kar sakte ho."},
+ {q:"MRO kis order me chalta hai (D(B,C))?",o:["D→C→B→A","D→A→B→C","D→B→C→A","A→B→C→D"],a:2,e:"Diamond me C3 linearization: D → B → C → A."},
+ {q:"len() ka alag types par kaam karna kya hai?",o:["Overriding","Polymorphism","Encapsulation","Abstraction"],a:1,e:"Same function (len) ka alag data types par kaam = polymorphism."},
+ {q:"Duck typing me kya important hai?",o:["Object ki class","Object ke methods/behavior","Memory","Inheritance"],a:1,e:"Duck typing me type kam, object ke methods (behavior) zyada important hote hain."},
+ {q:"+ operator overload karne ke liye konsa method?",o:["__plus__","__add__","__sum__","__concat__"],a:1,e:"+ operator ke liye __add__ magic method define karte hain."},
+ {q:"Method overriding kya hai?",o:["Same class me same naam alag params","Parent ke method ko child me redefine","Operator ka custom behavior","Naya object banana"],a:1,e:"Overriding = parent class ka method child class me same naam se redefine karna."}
+];
+const quizBox=document.getElementById('quizBox');let answered=0,correct=0;
+function buildQuiz(){quizBox.innerHTML='';answered=0;correct=0;document.getElementById('score').style.display='none';quiz.forEach((item,qi)=>{const div=document.createElement('div');div.className='quizq';let opts='';item.o.forEach((op,oi)=>{opts+=`<label class="opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${op}</label>`;});div.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div>${opts}<div class="expl">💡 ${item.e}</div>`;quizBox.appendChild(div);});document.querySelectorAll('.opt').forEach(opt=>{opt.addEventListener('click',()=>{const qi=+opt.dataset.q,oi=+opt.dataset.o,parent=opt.closest('.quizq');if(parent.classList.contains('answered'))return;parent.classList.add('answered');parent.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));const ans=quiz[qi].a;parent.querySelector(`.opt[data-o="${ans}"]`).classList.add('correct');if(oi===ans)correct++;else opt.classList.add('wrong');answered++;if(answered===quiz.length){const s=document.getElementById('score');s.style.display='block';s.textContent=`🎯 Score: ${correct} / ${quiz.length}  —  ${correct>=8?'Shabaash! 🔥':correct>=5?'Theek hai, thoda aur revise karo 📘':'Dobara padho, ho jayega! 💪'}`;}});});}
+function resetQuiz(){buildQuiz();document.getElementById('quiz').scrollIntoView();}
+buildQuiz();
+document.addEventListener('keydown',(e)=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}});
+</script>
+</body>
+</html>

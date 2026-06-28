@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: Working with Files — Hinglish Exam Prep</title>
+<style>
+  :root{
+    --bg:#0f1226; --bg2:#161a36; --card:#1c2143; --card2:#232a52;
+    --txt:#e8ebff; --muted:#a3a9d4; --accent:#7c5cff; --accent2:#37e0c2;
+    --code-bg:#0c0f22; --code-kw:#ff79c6; --code-str:#37e0c2; --code-com:#6b7299;
+    --code-fn:#82aaff; --code-num:#ffb86c; --ok:#3ddc84; --warn:#ffb347;
+    --border:#2c3463; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6ff; --bg2:#ffffff; --card:#ffffff; --card2:#eef1ff;
+    --txt:#161a36; --muted:#5a6190; --accent:#6a3df0; --accent2:#0f9b87;
+    --code-bg:#0c0f22; --border:#dfe3ff; --shadow:0 8px 24px rgba(80,80,160,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent),var(--bg);
+    color:var(--txt); line-height:1.65; transition:.25s;
+  }
+  a{color:var(--accent2)}
+  /* HEADER */
+  header{
+    position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+    background:linear-gradient(180deg,rgba(15,18,38,.95),rgba(15,18,38,.78));
+    border-bottom:1px solid var(--border);
+  }
+  html[data-theme="light"] header{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82))}
+  .head-inner{max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .logo .py{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:1rem}
+  .head-spacer{flex:1}
+  .search{flex:1;min-width:180px;max-width:340px;position:relative}
+  .search input{
+    width:100%;padding:9px 14px 9px 38px;border-radius:30px;border:1px solid var(--border);
+    background:var(--card);color:var(--txt);font-size:.92rem;outline:none;
+  }
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+  .tbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+  .tbtn:hover{border-color:var(--accent)}
+  .backlink{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;text-decoration:none;color:var(--txt);font-size:1.2rem;flex-shrink:0}
+  .backlink:hover{border-color:var(--accent);color:var(--accent)}
+  /* PROGRESS */
+  .progress-wrap{max-width:1150px;margin:0 auto;padding:0 20px 12px}
+  .progress-bar{height:8px;border-radius:30px;background:var(--card);overflow:hidden;border:1px solid var(--border)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.4s}
+  .progress-label{font-size:.78rem;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}
+  /* HERO */
+  .hero{max-width:1150px;margin:0 auto;padding:26px 20px 6px}
+  .hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.25}
+  .hero p{margin:0;color:var(--muted);max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:.74rem;padding:5px 11px;border-radius:30px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  /* LAYOUT */
+  .wrap{max-width:1150px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+  /* SIDE NAV */
+  nav.toc{position:sticky;top:140px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;max-height:78vh;overflow:auto}
+  nav.toc h3{margin:6px 8px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  nav.toc a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:.86rem;margin-bottom:2px}
+  nav.toc a:hover{background:var(--card2)}
+  nav.toc a.active{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(55,224,194,.12));color:var(--txt)}
+  nav.toc a .num{width:22px;height:22px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+  nav.toc a.done .num{background:var(--ok);color:#06310f}
+  /* CARDS */
+  main{min-width:0}
+  .qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .qhead{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .qhead:hover{background:var(--card2)}
+  .qnum{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+  .qtitle{flex:1;font-weight:700;font-size:1.04rem}
+  .qtoggle{font-size:1.3rem;color:var(--muted);transition:.3s}
+  .qcard.open .qtoggle{transform:rotate(45deg)}
+  .qbody{display:none;padding:2px 20px 22px;border-top:1px solid var(--border)}
+  .qcard.open .qbody{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .qbody h4{margin:18px 0 8px;font-size:1rem;color:var(--accent2)}
+  .qbody p{margin:8px 0}
+  .hi{color:var(--txt)}
+  .term{color:var(--accent);font-weight:700}
+  /* callout */
+  .note{border-left:4px solid var(--accent);background:var(--card2);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.92rem}
+  .note.tip{border-color:var(--accent2)}
+  .note.warn{border-color:var(--warn)}
+  .note b{color:var(--txt)}
+  /* table */
+  table.modes{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+  table.modes th,table.modes td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+  table.modes th{background:var(--card2)}
+  table.modes td code{background:var(--code-bg);color:var(--code-str);padding:2px 8px;border-radius:6px;font-weight:700}
+  /* CODE */
+  .codebox{position:relative;margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .codebar{display:flex;align-items:center;justify-content:space-between;background:#070a18;padding:7px 12px;font-size:.74rem;color:var(--code-com)}
+  .codebar .dots{display:flex;gap:6px}
+  .codebar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .codebar .dots i:nth-child(1){background:#ff5f56}.codebar .dots i:nth-child(2){background:#ffbd2e}.codebar .dots i:nth-child(3){background:#27c93f}
+  .copybtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.72rem}
+  .copybtn:hover{color:var(--txt);border-color:var(--accent2)}
+  pre{margin:0;padding:14px 16px;background:var(--code-bg);overflow:auto;font-size:.86rem;line-height:1.6}
+  code,pre{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  pre .kw{color:var(--code-kw)} pre .str{color:var(--code-str)} pre .com{color:var(--code-com);font-style:italic}
+  pre .fn{color:var(--code-fn)} pre .num{color:var(--code-num)} pre .out{color:#7fdcff}
+  /* mark done */
+  .donebar{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);flex-wrap:wrap}
+  .donebtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--txt);cursor:pointer;font-weight:600;font-size:.88rem}
+  .donebtn:hover{border-color:var(--ok)}
+  .donebtn.done{background:var(--ok);color:#06310f;border-color:var(--ok)}
+  .examq{font-size:.78rem;color:var(--muted);font-style:italic}
+  /* QUIZ */
+  .quiz{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-top:30px}
+  .quiz h2{margin:0 0 4px}
+  .quiz .qmeta{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .quizq{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card2)}
+  .quizq .qtext{font-weight:600;margin-bottom:10px}
+  .opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:9px;margin:7px 0;cursor:pointer;background:var(--card);transition:.15s;font-size:.92rem}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(61,220,132,.18);border-color:var(--ok)}
+  .opt.wrong{background:rgba(255,99,99,.16);border-color:#ff6363}
+  .opt.disabled{pointer-events:none;opacity:.92}
+  .expl{font-size:.85rem;color:var(--muted);margin-top:8px;display:none;border-left:3px solid var(--accent2);padding-left:10px}
+  .quizq.answered .expl{display:block}
+  .score{font-size:1.1rem;font-weight:700;text-align:center;padding:14px;border-radius:12px;background:var(--card2);margin-top:8px;display:none}
+  .resetq{margin-top:10px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer}
+  /* footer */
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 20px 50px}
+  .toTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);display:none;z-index:60}
+  .toTop.show{display:grid;place-items:center}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+  .miniBtn{font-size:.78rem;padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--txt);cursor:pointer}
+  .miniBtn:hover{border-color:var(--accent)}
+  .nores{display:none;text-align:center;padding:30px;color:var(--muted)}
+  kbd{background:var(--card2);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:.8rem}
+  @media(max-width:880px){
+    .wrap{grid-template-columns:1fr;gap:16px;padding:14px 14px 70px}
+    nav.toc{position:static;max-height:none;order:-1;display:flex;gap:8px;overflow-x:auto;padding:10px;-webkit-overflow-scrolling:touch}
+    nav.toc h3{display:none}
+    nav.toc a{flex:0 0 auto;margin-bottom:0;font-size:.8rem;white-space:nowrap}
+    nav.toc a span:last-child{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+    .hero h1{font-size:1.45rem}
+  }
+  @media(max-width:600px){
+    .head-inner{padding:10px 12px;gap:9px}
+    .logo span:last-child{font-size:.95rem}
+    .search{order:3;flex-basis:100%;max-width:none}
+    .progress-wrap{padding:0 12px 10px}
+    .progress-label{font-size:.72rem}
+    .progress-label span:last-child{display:none}
+    .hero{padding:18px 14px 4px}
+    .hero h1{font-size:1.25rem}
+    .hero p{font-size:.9rem}
+    .badge{font-size:.68rem;padding:4px 9px}
+    .qhead{padding:14px 14px;gap:10px}
+    .qnum{width:32px;height:32px;border-radius:9px;font-size:.92rem}
+    .qtitle{font-size:.95rem}
+    .qbody{padding:2px 14px 18px}
+    .qbody h4{font-size:.93rem}
+    pre{font-size:.78rem;padding:12px}
+    .codebar{font-size:.68rem}
+    table.modes{font-size:.8rem}
+    table.modes th,table.modes td{padding:7px 8px}
+    .quiz{padding:16px}
+    .opt{font-size:.88rem;padding:9px 11px}
+    .toTop{bottom:16px;right:16px;width:42px;height:42px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a class="backlink" href="index.html" title="All chapters">←</a>
+    <div class="logo"><span class="dot">🐍</span><span><span class="py">Ch 1</span> · Files</span></div>
+    <div class="head-spacer"></div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="search" type="text" placeholder="Search topic / keyword...">
+    </div>
+    <button class="tbtn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label"><span id="ptext">0 of 11 topics done</span><span>Tip: mark topics as you revise ✓</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Chapter 1 — Working with Files in Python 🗂️</h1>
+  <p>Saare 11 important questions ka <b class="hi">Hinglish</b> me easy explanation, ready-to-revise code examples ke saath. Har topic ko padho, code copy karke try karo, aur end me quiz se apni tayari check karo. All the best! 💪</p>
+  <div class="badges">
+    <span class="badge">11 Questions</span>
+    <span class="badge">Hinglish Notes</span>
+    <span class="badge">Copy-ready Code</span>
+    <span class="badge">Self Quiz</span>
+    <span class="badge">Progress Tracker</span>
+  </div>
+  <div class="controls">
+    <button class="miniBtn" onclick="setAll(true)">＋ Expand all</button>
+    <button class="miniBtn" onclick="setAll(false)">－ Collapse all</button>
+    <button class="miniBtn" onclick="resetProgress()">↺ Reset progress</button>
+    <button class="miniBtn" onclick="document.getElementById('quiz').scrollIntoView()">📝 Jump to Quiz</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h3>Topics</h3>
+    <!-- filled by JS -->
+  </nav>
+
+  <main id="main">
+
+  <!-- Q1 -->
+  <article class="qcard" id="q1" data-keys="file mode r w a x b plus read write append binary update">
+    <div class="qhead"><div class="qnum">1</div><div class="qtitle">File modes in Python (r, w, a, x, b, +)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the different file modes in Python (r, w, a, x, b, +) with suitable examples.</p>
+      <p>File kholne ke liye Python me <span class="term">open()</span> function use karte hain. Jab file open karte hain to ek <b class="hi">mode</b> bhi dete hain jo batata hai ki file ke saath kya karna hai — padhna (read), likhna (write), ya end me jodna (append). Default mode <code>'r'</code> (read text mode) hota hai.</p>
+      <h4>Saare modes ek table me</h4>
+      <table class="modes">
+        <tr><th>Mode</th><th>Kya karta hai (Hinglish)</th></tr>
+        <tr><td><code>'r'</code></td><td>Read mode — sirf padhne ke liye. (Default). File <b>exist karni chahiye</b>, warna error.</td></tr>
+        <tr><td><code>'w'</code></td><td>Write mode — likhne ke liye. File nahi hai to nayi banegi; agar hai to purana data <b>delete (truncate)</b> ho jata hai.</td></tr>
+        <tr><td><code>'a'</code></td><td>Append mode — purana data rakhte hue <b>end me</b> naya data jodta hai. File na ho to nayi ban jati hai.</td></tr>
+        <tr><td><code>'x'</code></td><td>Exclusive creation — nayi file banata hai. Agar file <b>pehle se hai to fail</b> ho jata hai (error). Overwrite se bachata hai.</td></tr>
+        <tr><td><code>'b'</code></td><td>Binary mode — images/exe/audio jaisi non-text files ke liye. Data <b>bytes</b> me aata hai.</td></tr>
+        <tr><td><code>'t'</code></td><td>Text mode — characters (string) milte hain. (Default)</td></tr>
+        <tr><td><code>'+'</code></td><td>Update mode — ek saath <b>read + write</b> dono. Hamesha doosre mode ke saath aata hai (jaise <code>r+</code>, <code>w+</code>).</td></tr>
+      </table>
+      <p>Modes ko mila bhi sakte hain, jaise <code>'rb'</code> = read binary, <code>'r+'</code> = read+write text, <code>'wb'</code> = write binary.</p>
+      <h4>Examples</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>file_modes.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"test.txt"</span>)            <span class="com"># 'r' ya 'rt' ke barabar (default read text)</span>
+<span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"test.txt"</span>, <span class="str">'w'</span>)       <span class="com"># text mode me write</span>
+<span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"data.txt"</span>, <span class="str">'a'</span>)       <span class="com"># end me append</span>
+<span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"new.txt"</span>,  <span class="str">'x'</span>)       <span class="com"># nayi file (already hai to error)</span>
+<span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"img.bmp"</span>, <span class="str">'r+b'</span>)     <span class="com"># binary mode me read + write</span>
+<span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"test.txt"</span>, mode=<span class="str">'r'</span>, encoding=<span class="str">'utf-8'</span>)  <span class="com"># text mode me encoding dena best practice</span></pre></div>
+      <div class="note tip"><b>Exam tip:</b> Text mode me hamesha <code>encoding='utf-8'</code> dena recommended hai. Aur yaad rakho — <code>'w'</code> purana data uda deta hai, isliye careful raho!</div>
+      <div class="donebar"><button class="donebtn" data-q="q1">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="qcard" id="q2" data-keys="with statement context manager close advantages auto resource">
+    <div class="qhead"><div class="qnum">2</div><div class="qtitle">The <code>with</code> statement & its advantages</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the with statement in Python. State its advantages.</p>
+      <p>Normally file kholne ke baad humein use manually <span class="term">close()</span> karna padta hai. Agar beech me koi <b>exception (error)</b> aa gaya, to code ruk jata hai aur file close hi nahi hoti — resources waste. Iska best solution hai <span class="term">with</span> statement.</p>
+      <p><code>with</code> ek "context manager" hai. Jaise hi <code>with</code> block khatam hota hai (chahe error aaye ya na aaye), file <b>automatically close</b> ho jati hai. Humein khud <code>close()</code> likhne ki zaroorat nahi — Python internally karta hai.</p>
+      <h4>Without with vs With with</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>without_with.py — purana tarika</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">try</span>:
+    <span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"test.txt"</span>, encoding=<span class="str">'utf-8'</span>)
+    <span class="com"># ...file operations...</span>
+<span class="kw">finally</span>:
+    <span class="fn">f</span>.<span class="fn">close</span>()    <span class="com"># manually close — warna risky</span></pre></div>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>with_statement.py — best tarika</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">with</span> <span class="fn">open</span>(<span class="str">"example.txt"</span>, <span class="str">"w"</span>) <span class="kw">as</span> file:
+    file.<span class="fn">write</span>(<span class="str">"Hello World!"</span>)
+<span class="com"># block khatam = file apne aap close ho gayi (error aaye tab bhi)</span></pre></div>
+      <h4>Advantages (yaad rakhne ke liye)</h4>
+      <p>Pehla, file <b>automatically close</b> hoti hai — close() bhoolne ka tension nahi. Doosra, <b>exception aane par bhi</b> file safe close hoti hai (resource leak nahi). Teesra, code <b>chhota aur saaf (clean)</b> dikhता hai. Chautha, sirf files nahi — network connections aur locks jaise resources ke liye bhi kaam aata hai.</p>
+      <div class="note tip"><b>One-line answer:</b> "<code>with</code> statement resource ko automatically acquire aur release karta hai, jisse file guaranteed close hoti hai aur resource leak nahi hota."</div>
+      <div class="donebar"><button class="donebtn" data-q="q2">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="qcard" id="q3" data-keys="read write text file readline write open output close">
+    <div class="qhead"><div class="qnum">3</div><div class="qtitle">Reading & writing a text file</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the process of reading and writing a text file in Python with an example.</p>
+      <p>Text file ek <b>characters ki sequence</b> hoti hai jo hard disk/flash memory par store hoti hai. Process simple hai: <span class="term">open → read/write → close</span>.</p>
+      <h4>Writing (likhna) — mode 'w'</h4>
+      <p>File ko <code>'w'</code> mode me kholo. <code>write()</code> method data file me daal deta hai. File object position track karta hai, isliye dobara <code>write()</code> karne par naya data <b>end me</b> jud jata hai.</p>
+      <div class="note warn"><b>Dhyan:</b> File already exist karti ho to <code>'w'</code> mode purana data <b>clear</b> kar deta hai aur fresh start karta hai. File na ho to nayi ban jati hai.</div>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>write_text.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="fn">fout</span> = <span class="fn">open</span>(<span class="str">'output.txt'</span>, <span class="str">'w'</span>)     <span class="com"># write mode me kholo</span>
+
+line1 = <span class="str">"This here's the wattle,\n"</span>
+<span class="fn">fout</span>.<span class="fn">write</span>(line1)                 <span class="com"># pehli line likhi</span>
+
+line2 = <span class="str">"the emblem of our land.\n"</span>
+<span class="fn">fout</span>.<span class="fn">write</span>(line2)                 <span class="com"># end me dusri line judi</span>
+
+<span class="fn">fout</span>.<span class="fn">close</span>()                      <span class="com"># likhna khatam = close zaroori</span></pre></div>
+      <h4>Reading (padhna) — mode 'r'</h4>
+      <p>File ko read mode me kholo aur <code>read()</code> (poori file) ya <code>readline()</code> (ek line) se data padho.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>read_text.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">with</span> <span class="fn">open</span>(<span class="str">'output.txt'</span>, <span class="str">'r'</span>) <span class="kw">as</span> fin:
+    data = fin.<span class="fn">read</span>()       <span class="com"># poori file ek string me</span>
+    <span class="fn">print</span>(data)
+
+    <span class="com"># ya line-by-line padhna:</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">'output.txt'</span>) <span class="kw">as</span> fin:
+    <span class="kw">for</span> line <span class="kw">in</span> fin:
+        <span class="fn">print</span>(line, end=<span class="str">''</span>)</pre></div>
+      <div class="note tip"><b>Exam tip:</b> <code>\n</code> = new line character. Likhte waqt khud add karna padta hai, warna sab ek hi line me aa jayega.</div>
+      <div class="donebar"><button class="donebtn" data-q="q3">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="qcard" id="q4" data-keys="os.path.exists file exists check import path directory true false">
+    <div class="qhead"><div class="qnum">4</div><div class="qtitle">Check if a file exists — <code>os.path.exists()</code></div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain how to check whether a file exists using os.path.exists() with an example.</p>
+      <p>Kabhi-kabhi file ya directory ko use karne se pehle check karna padta hai ki wo <b>exist karti hai ya nahi</b>. Iske liye <span class="term">os.path.exists()</span> function use hota hai — agyour path hai to <code>True</code>, nahi hai to <code>False</code> deta hai.</p>
+      <h4>Steps</h4>
+      <p><b>Step 1:</b> Pehle <code>os.path</code> module import karo. <b>Step 2:</b> <code>path.exists("filename")</code> call karo. <b>Step 3:</b> Code run karo — result True/False milega.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>check_exists.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os.path
+<span class="kw">from</span> os <span class="kw">import</span> path
+
+<span class="kw">def</span> <span class="fn">main</span>():
+    <span class="fn">print</span>(<span class="str">"File exists:"</span> + <span class="fn">str</span>(path.<span class="fn">exists</span>(<span class="str">'guru99.txt'</span>)))
+    <span class="fn">print</span>(<span class="str">"File exists:"</span> + <span class="fn">str</span>(path.<span class="fn">exists</span>(<span class="str">'career.guru99.txt'</span>)))
+    <span class="fn">print</span>(<span class="str">"directory exists:"</span> + <span class="fn">str</span>(path.<span class="fn">exists</span>(<span class="str">'myDirectory'</span>)))
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="fn">main</span>()</pre></div>
+      <p>Agar working directory me sirf <code>guru99.txt</code> file hai, to output aisa aayega:</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copybtn">Copy</button></div>
+<pre><span class="out">File exists: True
+File exists: False
+directory exists: False</span></pre></div>
+      <div class="note tip"><b>Note:</b> <code>os.path.exists()</code> file aur directory <b>dono</b> ke liye kaam karta hai. Sirf file check karni ho to <code>os.path.isfile()</code> use karo.</div>
+      <div class="donebar"><button class="donebtn" data-q="q4">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="qcard" id="q5" data-keys="binary file read write rb wb bytes image audio video read specific bytes">
+    <div class="qhead"><div class="qnum">5</div><div class="qtitle">Reading & writing binary files</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain how to read and write binary files in Python.</p>
+      <p>Binary files matlab non-text data — jaise <b>images, audio, video</b>. Inko handle karne ke liye file ko <b>binary mode</b> me kholte hain (<code>'rb'</code> read ke liye, <code>'wb'</code> write ke liye). Yahan data <b>bytes</b> me hota hai, characters me nahi.</p>
+      <h4>Binary file padhna — 'rb'</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>read_binary.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># binary read mode me kholo</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">'example.bin'</span>, <span class="str">'rb'</span>) <span class="kw">as</span> file:
+    binary_data = file.<span class="fn">read</span>()     <span class="com"># poori file</span>
+    <span class="fn">print</span>(binary_data)</pre></div>
+      <h4>Binary file likhna — 'wb'</h4>
+      <p>Bytes likhne ke liye string ke aage <code>b</code> lagate hain (jaise <code>b'...'</code>).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>write_binary.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># binary write mode me kholo</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">'example.bin'</span>, <span class="str">'wb'</span>) <span class="kw">as</span> file:
+    file.<span class="fn">write</span>(<span class="str">b'\xC2\xA9\x20\xF0\x9D\x8C\x86'</span>)  <span class="com"># bytes likhe</span></pre></div>
+      <h4>Specific number of bytes padhna</h4>
+      <p><code>read(n)</code> me number dene se utne hi bytes padhta hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>read_n_bytes.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">with</span> <span class="fn">open</span>(<span class="str">'example.bin'</span>, <span class="str">'rb'</span>) <span class="kw">as</span> file:
+    first_four_bytes = file.<span class="fn">read</span>(<span class="num">4</span>)   <span class="com"># pehle 4 bytes</span>
+    <span class="fn">print</span>(first_four_bytes)</pre></div>
+      <div class="note"><b>Yaad rakho:</b> Text mode → strings milte hain. Binary mode (<code>b</code>) → bytes milte hain. Images/exe ke liye hamesha binary mode.</div>
+      <div class="donebar"><button class="donebtn" data-q="q5">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="qcard" id="q6" data-keys="seek tell file handle cursor position offset from_what current end">
+    <div class="qhead"><div class="qnum">6</div><div class="qtitle"><code>seek()</code> and <code>tell()</code> methods</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the seek() and tell() methods with suitable examples.</p>
+      <p>File ke andar ek <b>file handle / cursor</b> hota hai — ye batata hai ki next read ya write <b>kahan se</b> hoga. <span class="term">seek()</span> is cursor ko hilata hai, aur <span class="term">tell()</span> batata hai cursor abhi <b>kahan</b> hai.</p>
+      <h4>seek() method</h4>
+      <p>Syntax: <code>f.seek(offset, from_what)</code></p>
+      <p><b>offset</b> = kitne positions hilana hai. <b>from_what</b> = reference point: <code>0</code> = file ki shuruaat se (default), <code>1</code> = current position se, <code>2</code> = file ke end se.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>seek_demo.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"example.txt"</span>, <span class="str">"r"</span>)
+
+<span class="com"># cursor ko 20th byte par le jao (shuruaat se)</span>
+<span class="fn">f</span>.<span class="fn">seek</span>(<span class="num">20</span>)
+<span class="fn">print</span>(<span class="fn">f</span>.<span class="fn">tell</span>())      <span class="com"># Output: 20</span>
+
+<span class="com"># current position se agli line padho</span>
+<span class="fn">print</span>(<span class="fn">f</span>.<span class="fn">readline</span>())
+<span class="fn">f</span>.<span class="fn">close</span>()</pre></div>
+      <h4>tell() method</h4>
+      <p>Syntax: <code>file.tell()</code> — koi parameter nahi leta, ek integer return karta hai jo current cursor position hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>tell_demo.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="fn">f</span> = <span class="fn">open</span>(<span class="str">"example.txt"</span>, <span class="str">"r"</span>)
+
+<span class="fn">print</span>(<span class="fn">f</span>.<span class="fn">readline</span>())   <span class="com"># pehli line padhi</span>
+<span class="fn">print</span>(<span class="fn">f</span>.<span class="fn">tell</span>())       <span class="com"># pehli line ke baad cursor ki position</span>
+
+<span class="fn">f</span>.<span class="fn">close</span>()</pre></div>
+      <div class="note tip"><b>Easy yaad:</b> <code>seek()</code> = "jao yahan" (cursor move), <code>tell()</code> = "main kahan hoon?" (current position bolo).</div>
+      <div class="donebar"><button class="donebtn" data-q="q6">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="qcard" id="q7" data-keys="random access binary BufferedRandom io buffer seek write read flush wb+">
+    <div class="qhead"><div class="qnum">7</div><div class="qtitle">Random access in binary files — <code>BufferedRandom</code></div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain random access in binary files using BufferedRandom.</p>
+      <p><b>Random access</b> matlab file me kahin bhi jump karke read/write kar sakte hain — sequence me chalne ki zaroorat nahi. Binary files me ye karne ke liye <span class="term">io.BufferedRandom</span> class use hoti hai, jo read aur write dono ke liye ek <b>buffer</b> aur <b>seek</b> operations deti hai.</p>
+      <h4>1. Binary file kholna</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>open_buffered.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">from</span> io <span class="kw">import</span> BufferedRandom
+
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">'example.bin'</span>, <span class="str">'wb+'</span>) <span class="kw">as</span> raw_file:
+    buffered_file = <span class="fn">BufferedRandom</span>(raw_file)</pre></div>
+      <h4>2. Data write & read karna</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>write_read_buffered.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">with</span> <span class="fn">open</span>(<span class="str">'test.bin'</span>, <span class="str">'wb+'</span>) <span class="kw">as</span> raw_file:
+    buffer = <span class="fn">BufferedRandom</span>(raw_file)
+    buffer.<span class="fn">write</span>(<span class="str">b'Hello, World!'</span>)    <span class="com"># data likha</span>
+    buffer.<span class="fn">seek</span>(<span class="num">0</span>)                  <span class="com"># shuruaat par wapas jao</span>
+    data = buffer.<span class="fn">read</span>()              <span class="com"># ab padho</span>
+    <span class="fn">print</span>(data.<span class="fn">decode</span>())            <span class="com"># Output: Hello, World!</span></pre></div>
+      <h4>3. Random access operation</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>random_access.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">with</span> <span class="fn">open</span>(<span class="str">'test.bin'</span>, <span class="str">'wb+'</span>) <span class="kw">as</span> raw_file:
+    buffer = <span class="fn">BufferedRandom</span>(raw_file)
+    buffer.<span class="fn">write</span>(<span class="str">b'First'</span>)
+    buffer.<span class="fn">write</span>(<span class="str">b'Second'</span>)
+    buffer.<span class="fn">seek</span>(<span class="num">5</span>)                  <span class="com"># position 5 par jao</span>
+    <span class="fn">print</span>(buffer.<span class="fn">read</span>().<span class="fn">decode</span>())   <span class="com"># Output: Second</span></pre></div>
+      <h4>4. Buffer management — flush()</h4>
+      <p><code>flush()</code> buffer ka data zabardasti disk par likh deta hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>flush_demo.py</span><button class="copybtn">Copy</button></div>
+<pre>buffer.<span class="fn">write</span>(<span class="str">b'Important data'</span>)
+buffer.<span class="fn">flush</span>()    <span class="com"># buffer ka data disk par force write</span></pre></div>
+      <div class="note tip"><b>Summary:</b> <code>BufferedRandom</code> se binary files ko efficiently read+write kar sakte ho aur file pointer ko kisi bhi position par <code>seek()</code> se le ja sakte ho.</div>
+      <div class="donebar"><button class="donebtn" data-q="q7">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="qcard" id="q8" data-keys="zip zipfile create extract ZipFile write printdir extractall archive compress">
+    <div class="qhead"><div class="qnum">8</div><div class="qtitle">Create & extract ZIP files — <code>zipfile</code> module</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain how to create and extract ZIP files in Python using the zipfile module.</p>
+      <p>ZIP file banane/kholne ke liye Python ka <span class="term">zipfile</span> module use hota hai. Iski <code>ZipFile</code> class se kaam hota hai. Jab pehli baar ZipFile kholte ho aur file na ho, to Python khud bana deta hai — pehle file banane ki zaroorat nahi.</p>
+      <h4>ZIP file banana (create) — mode 'w'</h4>
+      <p><code>.write()</code> method se individual files zip me add hoti hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>create_zip.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> zipfile
+
+<span class="com"># ZipFile object banao (write mode)</span>
+<span class="kw">with</span> zipfile.<span class="fn">ZipFile</span>(<span class="str">'example.zip'</span>, <span class="str">'w'</span>) <span class="kw">as</span> zipf:
+    zipf.<span class="fn">write</span>(<span class="str">'file1.txt'</span>)    <span class="com"># files zip me add ki</span>
+    zipf.<span class="fn">write</span>(<span class="str">'file2.txt'</span>)</pre></div>
+      <h4>ZIP ke andar kya hai — printdir()</h4>
+      <p>ZIP ko read mode <code>'r'</code> me kholo aur <code>.printdir()</code> se contents dekho.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>list_zip.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># ZIP file ke contents print karo</span>
+<span class="kw">import</span> zipfile
+
+<span class="kw">with</span> zipfile.<span class="fn">ZipFile</span>(<span class="str">'Archive.zip'</span>, <span class="str">'r'</span>) <span class="kw">as</span> zip:
+    zip.<span class="fn">printdir</span>()      <span class="com"># files + info print karta hai</span></pre></div>
+      <h4>ZIP extract karna (unzip) — extractall()</h4>
+      <p><code>.extractall()</code> me path do jahan files nikalni hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>extract_zip.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> zipfile
+
+<span class="kw">with</span> zipfile.<span class="fn">ZipFile</span>(<span class="str">'Archive.zip'</span>, <span class="str">'r'</span>) <span class="kw">as</span> zip:
+    zip.<span class="fn">extractall</span>(<span class="str">'extracted_folder'</span>)  <span class="com"># sab files nikal do</span></pre></div>
+      <div class="note tip"><b>Yaad rakho 3 methods:</b> <code>write()</code> → file add karo, <code>printdir()</code> → contents dekho, <code>extractall()</code> → sab nikaalo.</div>
+      <div class="donebar"><button class="donebtn" data-q="q8">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="qcard" id="q9" data-keys="directory os module getcwd chdir listdir mkdir current working change list make">
+    <div class="qhead"><div class="qnum">9</div><div class="qtitle">Directory management — <code>os</code> module</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain directory management in Python using the os module (getcwd(), chdir(), listdir(), mkdir()).</p>
+      <p>Directory matlab ek folder jisme files aur sub-directories hote hain. Python ka <span class="term">os</span> module directories ke saath kaam karne ke liye bahut useful methods deta hai.</p>
+      <h4>getcwd() — current directory pata karo</h4>
+      <p>Abhi hum kis folder me hain, ye string ke roop me deta hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>getcwd.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+<span class="fn">print</span>(os.<span class="fn">getcwd</span>())
+<span class="com"># Output: C:\Program Files\PyScripter</span></pre></div>
+      <h4>chdir() — directory badlo</h4>
+      <p>Current working directory change karta hai. Path string me dena padta hai (forward <code>/</code> ya backward <code>\\</code> dono chalega).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>chdir.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+os.<span class="fn">chdir</span>(<span class="str">'C:\\Python33'</span>)   <span class="com"># directory badli</span>
+<span class="fn">print</span>(os.<span class="fn">getcwd</span>())
+<span class="com"># Output: C:\Python33</span></pre></div>
+      <h4>listdir() — files/folders ki list</h4>
+      <p>Diye gaye path ke andar saari files aur sub-directories ki list deta hai. Path na do to current directory ki list milti hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>listdir.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+<span class="fn">print</span>(os.<span class="fn">listdir</span>())          <span class="com"># current dir ki list</span>
+<span class="com"># ['DLLs','Doc','include','Lib','LICENSE.txt','python.exe', ...]</span>
+
+os.<span class="fn">listdir</span>(<span class="str">'G:\\'</span>)          <span class="com"># kisi specific path ki list</span>
+<span class="com"># ['$RECYCLE.BIN','Movies','Music','Photos','Series', ...]</span></pre></div>
+      <h4>mkdir() — nayi directory banao</h4>
+      <p>Naya folder banata hai. Full path na do to current directory me banta hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>mkdir.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+os.<span class="fn">mkdir</span>(<span class="str">'test'</span>)            <span class="com"># 'test' naam ka folder bana</span>
+<span class="fn">print</span>(os.<span class="fn">listdir</span>())
+<span class="com"># ['test']</span></pre></div>
+      <div class="note tip"><b>Quick recall:</b> <code>getcwd</code>=kahan hoon, <code>chdir</code>=jagah badlo, <code>listdir</code>=andar kya hai, <code>mkdir</code>=naya folder.</div>
+      <div class="donebar"><button class="donebtn" data-q="q9">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="qcard" id="q10" data-keys="rename remove file directory os rename remove rmdir shutil rmtree delete">
+    <div class="qhead"><div class="qnum">10</div><div class="qtitle">Rename & remove files / directories</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain how to rename and remove files/directories in Python.</p>
+      <h4>Rename karna — os.rename()</h4>
+      <p><code>rename()</code> file ya directory ka naam badalta hai. Do arguments leta hai: <b>old name</b> (pehla) aur <b>new name</b> (doosra).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>rename.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+os.<span class="fn">listdir</span>()                      <span class="com"># ['test']</span>
+
+<span class="com"># directory rename: old -> new</span>
+os.<span class="fn">rename</span>(<span class="str">'test'</span>, <span class="str">'new_one'</span>)
+os.<span class="fn">listdir</span>()                      <span class="com"># ['new_one']</span></pre></div>
+      <h4>File delete karna — os.remove()</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>remove_file.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+os.<span class="fn">remove</span>(<span class="str">"myfile.txt"</span>)   <span class="com"># "myfile.txt" file delete</span></pre></div>
+      <h4>Empty directory delete — os.rmdir()</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>remove_dir.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> os
+os.<span class="fn">rmdir</span>(<span class="str">"mydir"</span>)    <span class="com"># sirf KHALI directory delete karega</span></pre></div>
+      <h4>Non-empty directory delete — shutil.rmtree()</h4>
+      <p>Jis directory me files/folders ho (non-empty), use delete karne ke liye <code>shutil</code> module ka <code>rmtree()</code> use karte hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>remove_tree.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> shutil
+<span class="com"># "mydir" aur uske saare contents delete</span>
+shutil.<span class="fn">rmtree</span>(<span class="str">"mydir"</span>)</pre></div>
+      <div class="note warn"><b>Warning:</b> Ye functions files/directories ko <b>permanently delete</b> karte hain (recycle bin me nahi jata). Use karte waqt careful raho!</div>
+      <div class="note tip"><b>Quick table:</b> file → <code>os.remove()</code> | khali folder → <code>os.rmdir()</code> | bhara folder → <code>shutil.rmtree()</code> | naam badalna → <code>os.rename()</code></div>
+      <div class="donebar"><button class="donebtn" data-q="q10">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="qcard" id="q11" data-keys="run python file from another import exec subprocess os.system module run script">
+    <div class="qhead"><div class="qnum">11</div><div class="qtitle">Run one Python file from another (import, exec, subprocess, os.system)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain different methods of running one Python file from another (import, exec(), subprocess, os.system()).</p>
+      <p>Ek Python file se doosri Python file chalane ke <b>4 tarike</b> hain. Har ek ka apna use-case hai.</p>
+
+      <h4>1. import statement</h4>
+      <p>Doosri file ko module ki tarah import karke uske functions call karte hain.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>import_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># file_1.py</span>
+<span class="kw">def</span> <span class="fn">printing</span>():
+    <span class="fn">print</span>(<span class="str">"Hello world!"</span>)
+
+<span class="com"># file_2.py</span>
+<span class="kw">import</span> file_1            <span class="com"># file_1 import kiya</span>
+file_1.<span class="fn">printing</span>()        <span class="com"># uska function call kiya</span>
+<span class="com"># Output: Hello world!</span></pre></div>
+
+      <h4>2. exec() function</h4>
+      <p>Doosri file ko <code>open()</code> + <code>read()</code> se padhte hain, phir <code>exec()</code> se uska code run karte hain (dynamic execution).</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>exec_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># file_1.py</span>
+<span class="fn">print</span>(<span class="str">"Hello World!"</span>)
+
+<span class="com"># file_2.py</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"file_1.py"</span>) <span class="kw">as</span> file:
+    <span class="fn">exec</span>(file.<span class="fn">read</span>())     <span class="com"># file_1 ka code run hua</span>
+<span class="com"># Output: Hello World!</span></pre></div>
+
+      <h4>3. subprocess module</h4>
+      <p><code>subprocess.run()</code> doosri file ko ek <b>alag (separate) process</b> ke roop me chalata hai.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>subprocess_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># file_1.py</span>
+<span class="fn">print</span>(<span class="str">"This is file_1 content."</span>)
+
+<span class="com"># file_2.py</span>
+<span class="kw">import</span> subprocess
+subprocess.<span class="fn">run</span>([<span class="str">"python"</span>, <span class="str">"file_1.py"</span>])  <span class="com"># alag process me run</span>
+<span class="com"># Output: This is file_1 content.</span></pre></div>
+
+      <h4>4. os.system() function</h4>
+      <p><code>os.system()</code> ek shell command ki tarah <code>"python file_1.py"</code> chalata hai — same process, par alag system shell me.</p>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>os_system_method.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="com"># file_1.py</span>
+<span class="fn">print</span>(<span class="str">"This is file_1 content."</span>)
+
+<span class="com"># file_2.py</span>
+<span class="kw">import</span> os
+os.<span class="fn">system</span>(<span class="str">"python file_1.py"</span>)   <span class="com"># shell command se run</span>
+<span class="com"># Output: This is file_1 content.</span></pre></div>
+
+      <div class="note tip"><b>Difference yaad rakho:</b> <code>import</code> = functions reuse karne ke liye | <code>exec()</code> = code ko dynamically run | <code>subprocess</code> = naya alag process | <code>os.system()</code> = shell command chalana.</div>
+      <div class="donebar"><button class="donebtn" data-q="q11">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <div class="nores" id="nores">😕 Koi topic match nahi hua. Search clear karke try karo.</div>
+
+  <!-- QUIZ -->
+  <section class="quiz" id="quiz">
+    <h2>📝 Quick Self-Quiz</h2>
+    <div class="qmeta">10 MCQs — apni tayari check karo. Option par click karke answer dekho.</div>
+    <div id="quizBox"></div>
+    <div class="score" id="score"></div>
+    <button class="resetq" onclick="resetQuiz()">↺ Retry quiz</button>
+  </section>
+
+  </main>
+</div>
+
+<button class="toTop" id="toTop" title="Top par jao">↑</button>
+
+<footer>
+  Made for exam prep • Chapter 1: Working with Files • Padhte raho, progress save hota rehta hai ✓
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const topics = [
+  ["q1","File Modes (r,w,a,x,b,+)"],
+  ["q2","with Statement"],
+  ["q3","Read & Write Text File"],
+  ["q4","os.path.exists()"],
+  ["q5","Binary Files"],
+  ["q6","seek() & tell()"],
+  ["q7","BufferedRandom"],
+  ["q8","ZIP Files (zipfile)"],
+  ["q9","Directory (os module)"],
+  ["q10","Rename & Remove"],
+  ["q11","Run File from Another"]
+];
+
+/* ---------- BUILD TOC ---------- */
+const toc = document.getElementById('toc');
+topics.forEach((t,i)=>{
+  const a=document.createElement('a');
+  a.href='#'+t[0]; a.dataset.target=t[0];
+  a.innerHTML=`<span class="num">${i+1}</span><span>${t[1]}</span>`;
+  a.onclick=(e)=>{e.preventDefault();openCard(t[0],true);};
+  toc.appendChild(a);
+});
+
+/* ---------- STORAGE (safe) ---------- */
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let done = load('pyfiles_done',{});
+
+/* ---------- ACCORDION ---------- */
+function openCard(id,scroll){
+  const c=document.getElementById(id);
+  c.classList.add('open');
+  if(scroll){window.scrollTo({top:c.offsetTop-110,behavior:'smooth'});}
+}
+document.querySelectorAll('.qhead').forEach(h=>{
+  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+function setAll(open){document.querySelectorAll('.qcard').forEach(c=>c.classList.toggle('open',open));}
+
+/* ---------- COPY BUTTONS ---------- */
+document.querySelectorAll('.copybtn').forEach(btn=>{
+  btn.addEventListener('click',(e)=>{
+    e.stopPropagation();
+    const pre=btn.closest('.codebox').querySelector('pre');
+    const txt=pre.innerText;
+    navigator.clipboard.writeText(txt).then(()=>{
+      const o=btn.textContent;btn.textContent='✓ Copied';
+      setTimeout(()=>btn.textContent=o,1300);
+    }).catch(()=>{btn.textContent='Ctrl+C';});
+  });
+});
+
+/* ---------- MARK DONE ---------- */
+function refreshDone(){
+  let n=0;
+  document.querySelectorAll('.donebtn').forEach(b=>{
+    const q=b.dataset.q;
+    if(done[q]){b.classList.add('done');b.textContent='✓ Revised';n++;}
+    else{b.classList.remove('done');b.textContent='○ Mark as revised';}
+  });
+  document.querySelectorAll('#toc a').forEach(a=>{
+    a.classList.toggle('done',!!done[a.dataset.target]);
+  });
+  const pct=Math.round(n/11*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('ptext').textContent=`${n} of 11 topics done (${pct}%)`;
+}
+document.querySelectorAll('.donebtn').forEach(b=>{
+  b.addEventListener('click',(e)=>{
+    e.stopPropagation();
+    const q=b.dataset.q;done[q]=!done[q];save('pyfiles_done',done);refreshDone();
+  });
+});
+function resetProgress(){done={};save('pyfiles_done',done);refreshDone();}
+refreshDone();
+
+/* ---------- SEARCH ---------- */
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.toLowerCase().trim();
+  let any=false;
+  document.querySelectorAll('.qcard').forEach(c=>{
+    const txt=(c.dataset.keys+' '+c.innerText).toLowerCase();
+    const show=q===''||txt.includes(q);
+    c.style.display=show?'':'none';
+    if(show&&q!=='')c.classList.add('open');
+    if(show)any=true;
+  });
+  document.getElementById('nores').style.display=any?'none':'block';
+});
+
+/* ---------- THEME ---------- */
+const themeBtn=document.getElementById('themeBtn');
+let theme=load('study_theme','dark');
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',theme);
+  themeBtn.textContent=theme==='dark'?'🌙':'☀️';
+}
+applyTheme();
+themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';save('study_theme',theme);applyTheme();};
+
+/* ---------- SCROLL SPY + TO TOP ---------- */
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  toTop.classList.toggle('show',window.scrollY>500);
+  let cur='';
+  document.querySelectorAll('.qcard').forEach(c=>{
+    if(window.scrollY>=c.offsetTop-150)cur=c.id;
+  });
+  document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.target===cur));
+});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- QUIZ ---------- */
+const quiz=[
+ {q:"Konsa file mode purana data delete (truncate) kar deta hai?",
+  o:["'r'","'w'","'a'","'x'"],a:1,
+  e:"'w' (write) mode file ka purana data clear karke fresh start karta hai."},
+ {q:"'x' mode kya karta hai?",
+  o:["File append karta hai","File ko read karta hai","Exclusive creation — file pehle se ho to fail","Binary me kholta hai"],a:2,
+  e:"'x' nayi file banata hai; agar file already exist kare to operation fail (error) ho jata hai."},
+ {q:"with statement ka main advantage kya hai?",
+  o:["File fast khulti hai","File automatically close hoti hai","Data compress hota hai","File bina mode ke khulti hai"],a:1,
+  e:"with statement block khatam hone par file ko automatically (aur error me bhi) close kar deta hai."},
+ {q:"Kisi file ke exist hone ko check karne ka function?",
+  o:["os.exists()","path.check()","os.path.exists()","file.exists()"],a:2,
+  e:"os.path.exists() True/False return karta hai — file ya directory exist karti hai ya nahi."},
+ {q:"Binary file ko read karne ka mode?",
+  o:["'r'","'rb'","'wt'","'a'"],a:1,
+  e:"'rb' = read binary mode; data bytes me milta hai."},
+ {q:"tell() method kya return karta hai?",
+  o:["File ka size","Current cursor position","Total lines","File ka naam"],a:1,
+  e:"tell() file handle (cursor) ki current position ek integer me return karta hai."},
+ {q:"seek(0) ka matlab?",
+  o:["File close karo","Cursor ko file ke end par","Cursor ko shuruaat (beginning) par","File delete karo"],a:2,
+  e:"seek(0) cursor ko file ki shuruaat (offset 0, from beginning) par le jata hai."},
+ {q:"Random access binary file ke liye konsi class?",
+  o:["io.BufferedRandom","os.Random","zipfile.ZipFile","io.TextIO"],a:0,
+  e:"io.BufferedRandom buffer + seek ke saath random read/write deta hai."},
+ {q:"ZIP ke andar ki files print karne ka method?",
+  o:[".extractall()",".write()",".printdir()",".namelist()"],a:2,
+  e:"printdir() ZIP ke contents aur info print karta hai."},
+ {q:"Non-empty directory delete karne ke liye?",
+  o:["os.remove()","os.rmdir()","shutil.rmtree()","os.unlink()"],a:2,
+  e:"shutil.rmtree() directory aur uske saare contents delete karta hai. os.rmdir() sirf khali directory."}
+];
+const quizBox=document.getElementById('quizBox');
+let answered=0,correct=0;
+function buildQuiz(){
+  quizBox.innerHTML='';answered=0;correct=0;
+  document.getElementById('score').style.display='none';
+  quiz.forEach((item,qi)=>{
+    const div=document.createElement('div');div.className='quizq';
+    let opts='';
+    item.o.forEach((op,oi)=>{opts+=`<label class="opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${op}</label>`;});
+    div.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div>${opts}<div class="expl">💡 ${item.e}</div>`;
+    quizBox.appendChild(div);
+  });
+  document.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      const qi=+opt.dataset.q,oi=+opt.dataset.o,parent=opt.closest('.quizq');
+      if(parent.classList.contains('answered'))return;
+      parent.classList.add('answered');
+      parent.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
+      const ans=quiz[qi].a;
+      parent.querySelector(`.opt[data-o="${ans}"]`).classList.add('correct');
+      if(oi===ans)correct++;else opt.classList.add('wrong');
+      answered++;
+      if(answered===quiz.length){
+        const s=document.getElementById('score');
+        s.style.display='block';
+        s.textContent=`🎯 Score: ${correct} / ${quiz.length}  —  ${correct>=8?'Shabaash! 🔥':correct>=5?'Theek hai, thoda aur revise karo 📘':'Dobara padho, ho jayega! 💪'}`;
+      }
+    });
+  });
+}
+function resetQuiz(){buildQuiz();document.getElementById('quiz').scrollIntoView();}
+buildQuiz();
+
+/* keyboard: '/' focuses search */
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2: Threads & Regular Expressions — Hinglish Exam Prep</title>
+<style>
+  :root{
+    --bg:#0f1226; --bg2:#161a36; --card:#1c2143; --card2:#232a52;
+    --txt:#e8ebff; --muted:#a3a9d4; --accent:#7c5cff; --accent2:#37e0c2;
+    --code-bg:#0c0f22; --code-kw:#ff79c6; --code-str:#37e0c2; --code-com:#6b7299;
+    --code-fn:#82aaff; --code-num:#ffb86c; --ok:#3ddc84; --warn:#ffb347;
+    --border:#2c3463; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6ff; --bg2:#ffffff; --card:#ffffff; --card2:#eef1ff;
+    --txt:#161a36; --muted:#5a6190; --accent:#6a3df0; --accent2:#0f9b87;
+    --code-bg:#0c0f22; --border:#dfe3ff; --shadow:0 8px 24px rgba(80,80,160,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent),var(--bg);
+    color:var(--txt); line-height:1.65; transition:.25s;
+  }
+  a{color:var(--accent2)}
+  header{
+    position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+    background:linear-gradient(180deg,rgba(15,18,38,.95),rgba(15,18,38,.78));
+    border-bottom:1px solid var(--border);
+  }
+  html[data-theme="light"] header{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.82))}
+  .head-inner{max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .logo .py{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:1rem}
+  .head-spacer{flex:1}
+  .search{flex:1;min-width:180px;max-width:340px;position:relative}
+  .search input{
+    width:100%;padding:9px 14px 9px 38px;border-radius:30px;border:1px solid var(--border);
+    background:var(--card);color:var(--txt);font-size:.92rem;outline:none;
+  }
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+  .tbtn{border:1px solid var(--border);background:var(--card);color:var(--txt);width:40px;height:40px;border-radius:11px;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+  .tbtn:hover{border-color:var(--accent)}
+  .backlink{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;text-decoration:none;color:var(--txt);font-size:1.2rem;flex-shrink:0}
+  .backlink:hover{border-color:var(--accent);color:var(--accent)}
+  .progress-wrap{max-width:1150px;margin:0 auto;padding:0 20px 12px}
+  .progress-bar{height:8px;border-radius:30px;background:var(--card);overflow:hidden;border:1px solid var(--border)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.4s}
+  .progress-label{font-size:.78rem;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}
+  .hero{max-width:1150px;margin:0 auto;padding:26px 20px 6px}
+  .hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.25}
+  .hero p{margin:0;color:var(--muted);max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:.74rem;padding:5px 11px;border-radius:30px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+  .wrap{max-width:1150px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:start}
+  nav.toc{position:sticky;top:140px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;max-height:78vh;overflow:auto}
+  nav.toc h3{margin:6px 8px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  nav.toc a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--txt);text-decoration:none;font-size:.86rem;margin-bottom:2px}
+  nav.toc a:hover{background:var(--card2)}
+  nav.toc a.active{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(55,224,194,.12));color:var(--txt)}
+  nav.toc a .num{width:22px;height:22px;border-radius:7px;background:var(--card2);display:grid;place-items:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+  nav.toc a.done .num{background:var(--ok);color:#06310f}
+  main{min-width:0}
+  .qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .qhead{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+  .qhead:hover{background:var(--card2)}
+  .qnum{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+  .qtitle{flex:1;font-weight:700;font-size:1.04rem}
+  .qtoggle{font-size:1.3rem;color:var(--muted);transition:.3s}
+  .qcard.open .qtoggle{transform:rotate(45deg)}
+  .qbody{display:none;padding:2px 20px 22px;border-top:1px solid var(--border)}
+  .qcard.open .qbody{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .qbody h4{margin:18px 0 8px;font-size:1rem;color:var(--accent2)}
+  .qbody p{margin:8px 0}
+  .hi{color:var(--txt)}
+  .term{color:var(--accent);font-weight:700}
+  .note{border-left:4px solid var(--accent);background:var(--card2);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.92rem}
+  .note.tip{border-color:var(--accent2)}
+  .note.warn{border-color:var(--warn)}
+  .note b{color:var(--txt)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+  table.modes{width:100%;border-collapse:collapse;font-size:.9rem;min-width:420px}
+  table.modes th,table.modes td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  table.modes th{background:var(--card2)}
+  table.modes td code{background:var(--code-bg);color:var(--code-str);padding:2px 8px;border-radius:6px;font-weight:700}
+  .codebox{position:relative;margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .codebar{display:flex;align-items:center;justify-content:space-between;background:#070a18;padding:7px 12px;font-size:.74rem;color:var(--code-com)}
+  .codebar .dots{display:flex;gap:6px}
+  .codebar .dots i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .codebar .dots i:nth-child(1){background:#ff5f56}.codebar .dots i:nth-child(2){background:#ffbd2e}.codebar .dots i:nth-child(3){background:#27c93f}
+  .copybtn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.72rem}
+  .copybtn:hover{color:var(--txt);border-color:var(--accent2)}
+  pre{margin:0;padding:14px 16px;background:var(--code-bg);overflow:auto;font-size:.86rem;line-height:1.6}
+  code,pre{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  pre .kw{color:var(--code-kw)} pre .str{color:var(--code-str)} pre .com{color:var(--code-com);font-style:italic}
+  pre .fn{color:var(--code-fn)} pre .num{color:var(--code-num)} pre .out{color:#7fdcff}
+  .donebar{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);flex-wrap:wrap}
+  .donebtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--txt);cursor:pointer;font-weight:600;font-size:.88rem}
+  .donebtn:hover{border-color:var(--ok)}
+  .donebtn.done{background:var(--ok);color:#06310f;border-color:var(--ok)}
+  .examq{font-size:.78rem;color:var(--muted);font-style:italic}
+  .quiz{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-top:30px}
+  .quiz h2{margin:0 0 4px}
+  .quiz .qmeta{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .quizq{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card2)}
+  .quizq .qtext{font-weight:600;margin-bottom:10px}
+  .opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:9px;margin:7px 0;cursor:pointer;background:var(--card);transition:.15s;font-size:.92rem}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(61,220,132,.18);border-color:var(--ok)}
+  .opt.wrong{background:rgba(255,99,99,.16);border-color:#ff6363}
+  .opt.disabled{pointer-events:none;opacity:.92}
+  .expl{font-size:.85rem;color:var(--muted);margin-top:8px;display:none;border-left:3px solid var(--accent2);padding-left:10px}
+  .quizq.answered .expl{display:block}
+  .score{font-size:1.1rem;font-weight:700;text-align:center;padding:14px;border-radius:12px;background:var(--card2);margin-top:8px;display:none}
+  .resetq{margin-top:10px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 20px 50px}
+  .toTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);display:none;z-index:60}
+  .toTop.show{display:grid;place-items:center}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+  .miniBtn{font-size:.78rem;padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--txt);cursor:pointer}
+  .miniBtn:hover{border-color:var(--accent)}
+  .nores{display:none;text-align:center;padding:30px;color:var(--muted)}
+  @media(max-width:880px){
+    .wrap{grid-template-columns:1fr;gap:16px;padding:14px 14px 70px}
+    nav.toc{position:static;max-height:none;order:-1;display:flex;gap:8px;overflow-x:auto;padding:10px;-webkit-overflow-scrolling:touch}
+    nav.toc h3{display:none}
+    nav.toc a{flex:0 0 auto;margin-bottom:0;font-size:.8rem;white-space:nowrap}
+    nav.toc a span:last-child{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+    .hero h1{font-size:1.45rem}
+  }
+  @media(max-width:600px){
+    .head-inner{padding:10px 12px;gap:9px}
+    .logo span:last-child{font-size:.95rem}
+    .search{order:3;flex-basis:100%;max-width:none}
+    .progress-wrap{padding:0 12px 10px}
+    .progress-label{font-size:.72rem}
+    .progress-label span:last-child{display:none}
+    .hero{padding:18px 14px 4px}
+    .hero h1{font-size:1.25rem}
+    .hero p{font-size:.9rem}
+    .badge{font-size:.68rem;padding:4px 9px}
+    .qhead{padding:14px 14px;gap:10px}
+    .qnum{width:32px;height:32px;border-radius:9px;font-size:.92rem}
+    .qtitle{font-size:.95rem}
+    .qbody{padding:2px 14px 18px}
+    .qbody h4{font-size:.93rem}
+    pre{font-size:.78rem;padding:12px}
+    .codebar{font-size:.68rem}
+    table.modes{font-size:.8rem}
+    table.modes th,table.modes td{padding:7px 8px}
+    .quiz{padding:16px}
+    .opt{font-size:.88rem;padding:9px 11px}
+    .toTop{bottom:16px;right:16px;width:42px;height:42px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <a class="backlink" href="index.html" title="All chapters">←</a>
+    <div class="logo"><span class="dot">🧵</span><span><span class="py">Ch 2</span> · Threads &amp; RegEx</span></div>
+    <div class="head-spacer"></div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="search" type="text" placeholder="Search topic / keyword...">
+    </div>
+    <button class="tbtn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label"><span id="ptext">0 of 10 topics done</span><span>Tip: mark topics as you revise ✓</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Chapter 2 — Regular Expressions &amp; Threads 🧵</h1>
+  <p>Threads, synchronization, deadlock aur RegEx ke saare 10 important questions ka <b class="hi">Hinglish</b> explanation, copy-ready code ke saath. Padho, code try karo, aur end me quiz se revision pakka karo. 💪</p>
+  <div class="badges">
+    <span class="badge">10 Questions</span>
+    <span class="badge">Threads + RegEx</span>
+    <span class="badge">Hinglish Notes</span>
+    <span class="badge">Copy-ready Code</span>
+    <span class="badge">Self Quiz</span>
+  </div>
+  <div class="controls">
+    <button class="miniBtn" onclick="setAll(true)">＋ Expand all</button>
+    <button class="miniBtn" onclick="setAll(false)">－ Collapse all</button>
+    <button class="miniBtn" onclick="resetProgress()">↺ Reset progress</button>
+    <button class="miniBtn" onclick="document.getElementById('quiz').scrollIntoView()">📝 Jump to Quiz</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" id="toc"><h3>Topics</h3></nav>
+
+  <main id="main">
+
+  <!-- Q1 -->
+  <article class="qcard" id="q1" data-keys="process thread difference pcb memory isolated heavyweight lightweight segment">
+    <div class="qhead"><div class="qnum">1</div><div class="qtitle">Difference between Process and Thread</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the difference between Process and Thread.</p>
+      <p><span class="term">Process</span> matlab koi program jo execution me hai (running program). Har process ka apna alag memory, PCB (Process Control Block), stack aur address space hota hai. Process <b>isolated</b> hota hai — doosre process ke saath memory share nahi karta. Process create/terminate karne me <b>zyada time</b> lagta hai (heavyweight).</p>
+      <p><span class="term">Thread</span> ek process ka <b>segment (part)</b> hai. Ek process me multiple threads ho sakte hain aur ye sab ek hi process ke andar hote hain. Threads <b>memory share</b> karte hain, isliye lightweight hote hain aur create/terminate/context-switch fast hota hai. Threads isolated nahi hote.</p>
+      <h4>Difference Table</h4>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Process</th><th>Thread</th></tr>
+        <tr><td>Program jo execution me hai.</td><td>Process ka ek segment.</td></tr>
+        <tr><td>Terminate hone me zyada time.</td><td>Terminate hone me kam time.</td></tr>
+        <tr><td>Creation me zyada time.</td><td>Creation me kam time.</td></tr>
+        <tr><td>Context switching me zyada time.</td><td>Context switching fast.</td></tr>
+        <tr><td>Communication me kam efficient.</td><td>Communication me zyada efficient.</td></tr>
+        <tr><td>Isolated hota hai (memory share nahi).</td><td>Threads memory share karte hain.</td></tr>
+        <tr><td>Heavyweight process kehlata hai.</td><td>Lightweight — code, data, resources share.</td></tr>
+        <tr><td>Apna PCB, Stack, Address Space.</td><td>Parent ka PCB, apna TCB &amp; Stack, common Address space.</td></tr>
+        <tr><td>System call involved hota hai.</td><td>No system call — APIs se banta hai.</td></tr>
+        <tr><td>Data share nahi karte.</td><td>Threads aapas me data share karte hain.</td></tr>
+      </table></div>
+      <div class="note tip"><b>One-liner:</b> Process = bada, isolated, heavyweight. Thread = chhota, shared-memory, lightweight unit jo process ke andar chalta hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q1">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="qcard" id="q2" data-keys="types threads user kernel level library scheduling overhead blocking">
+    <div class="qhead"><div class="qnum">2</div><div class="qtitle">Types of Threads (User & Kernel Threads)</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the types of threads (User Threads and Kernel Threads).</p>
+      <p>Threads ek process ke andar execution ki sabse chhoti unit hain. Kaun banata aur manage karta hai — uske hisaab se 2 types hote hain.</p>
+      <h4>1. User Threads</h4>
+      <p>Ye <b>user-level process</b> dwara banaye aur manage kiye jate hain — OS kernel inki creation/management me involved nahi hota. Inhe <b>user space</b> me ek thread library manage karti hai. Kyunki kernel ko inka pata nahi, context switching ka overhead kam hota hai (fast).</p>
+      <p><b>Advantages:</b> kernel involvement nahi, isliye thread creation aur context switching <b>fast</b>; application ke hisaab se customize ho sakte hain. <b>Disadvantages:</b> kernel ko pata nahi hota, isliye agar ek user thread <b>blocking system call</b> ya I/O kare to poore process ke saare threads block ho jate hain.</p>
+      <p><b>Example:</b> Java/Python jaisi languages me user-level libraries ya Pthreads/Java threads.</p>
+      <h4>2. Kernel Threads</h4>
+      <p>Ye seedhe <b>OS kernel</b> dwara manage hote hain — kernel ko thread ki state, scheduling aur synchronization ka pura pata hota hai. Kernel system calls deta hai inhe manage karne ke liye.</p>
+      <p><b>Advantages:</b> behtar concurrency aur responsiveness — kernel threads ko independently schedule kar sakta hai; agar ek thread I/O par block ho to baaki chalte rehte hain. <b>Disadvantages:</b> context switching me <b>zyada overhead</b> (kernel involve hota hai); creation/termination slow.</p>
+      <p><b>Example:</b> Linux, Windows ya macOS me kernel-level thread libraries se bane threads.</p>
+      <div class="note tip"><b>Yaad rakho:</b> User thread = fast par ek block hone par sab block. Kernel thread = independent scheduling par overhead zyada.</div>
+      <div class="donebar"><button class="donebtn" data-q="q2">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="qcard" id="q3" data-keys="thread synchronization race condition shared resource required coordination predictable">
+    <div class="qhead"><div class="qnum">3</div><div class="qtitle">Thread Synchronization & why it's required</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Thread Synchronization. Why is it required?</p>
+      <p>Jab multiple threads bina kisi coordination ke ek hi <b>shared resource</b> (jaise koi common variable) ko access karte hain, to <span class="term">race condition</span> ho sakti hai — matlab result is baat par depend karne lagta hai ki threads <b>kis order me</b> chale. Isse galat/unpredictable output milta hai.</p>
+      <p><span class="term">Synchronization</span> ka matlab hai ek time par <b>sirf ek thread</b> ko shared resource access karne dena. Isse conflicts nahi hote aur operations safe aur predictable rehte hain.</p>
+      <h4>Kyun zaroori hai?</h4>
+      <p>Race conditions se bachne ke liye, shared data ki <b>consistency</b> banaye rakhne ke liye, aur program ko <b>predictable (har baar same correct)</b> result dene ke liye synchronization zaroori hai. Python me ye Lock, RLock, Semaphore aur Event jaise tools se hota hai.</p>
+      <div class="note warn"><b>Race condition example:</b> Do threads ek saath <code>counter += 1</code> karein to dono purana value padhke badha sakte hain, jisse final count galat aa jata hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q3">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="qcard" id="q4" data-keys="lock threading acquire release counter with lock rlock semaphore synchronization">
+    <div class="qhead"><div class="qnum">4</div><div class="qtitle">Lock — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Lock with a suitable example.</p>
+      <p><span class="term">Lock</span> Python ka sabse basic synchronization tool hai. Ye ensure karta hai ki ek time par <b>sirf ek thread</b> shared resource ko access kare. Thread resource use karne se pehle lock <b>acquire</b> karta hai, aur kaam khatam hone par <b>release</b> kar deta hai taaki doosre threads use le sakein.</p>
+      <h4>Example — safe counter with Lock</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>lock_example.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> threading
+counter = <span class="num">0</span>
+lock = threading.<span class="fn">Lock</span>()
+
+<span class="kw">def</span> <span class="fn">increment</span>():
+    <span class="kw">global</span> counter
+    <span class="kw">with</span> lock:                 <span class="com"># lock acquire karo modify karne se pehle</span>
+        local_counter = counter
+        local_counter += <span class="num">1</span>
+        counter = local_counter
+
+threads = []
+<span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    thread = threading.<span class="fn">Thread</span>(target=increment)
+    threads.<span class="fn">append</span>(thread)
+    thread.<span class="fn">start</span>()
+
+<span class="kw">for</span> thread <span class="kw">in</span> threads:
+    thread.<span class="fn">join</span>()
+
+<span class="fn">print</span>(<span class="str">f"Final value of the counter: {counter}"</span>)</pre></div>
+      <p><b>Explanation:</b> <code>lock</code> ensure karta hai ki ek time par sirf ek thread <code>counter</code> ko access/modify kare — race condition se bachta hai. <code>with lock:</code> use karne se lock management aasaan ho jata hai aur exception aane par bhi lock <b>hamesha release</b> hota hai.</p>
+      <div class="note tip"><b>Bonus (related):</b> <code>RLock</code> (reentrant lock) ek hi thread ko lock baar-baar acquire karne deta hai bina deadlock ke. <code>Semaphore</code> ek limit set karta hai (jaise sirf 3 threads ek saath). <code>Event</code> threads ke beech signal/communication ke liye hai.</div>
+      <div class="donebar"><button class="donebtn" data-q="q4">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="qcard" id="q5" data-keys="deadlock avoid lock order blocked thread1 thread2 lock1 lock2 strict order">
+    <div class="qhead"><div class="qnum">5</div><div class="qtitle">Deadlock & how to avoid it</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Deadlock. How can deadlocks be avoided?</p>
+      <p><span class="term">Deadlock</span> tab hota hai jab do ya zyada threads aise locks acquire karne ki koshish karein jo <b>already doosre thread ke paas</b> hain. Dono ek-doosre ka wait karte rehte hain aur koi aage nahi badh pata — program hang ho jata hai.</p>
+      <h4>Deadlock Example</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>deadlock_example.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> threading
+lock1 = threading.<span class="fn">Lock</span>()
+lock2 = threading.<span class="fn">Lock</span>()
+
+<span class="kw">def</span> <span class="fn">tarea1</span>():
+    <span class="kw">with</span> lock1:
+        <span class="kw">with</span> lock2:
+            <span class="fn">print</span>(<span class="str">"Thread 1 has acquired lock2"</span>)
+
+<span class="kw">def</span> <span class="fn">tarea2</span>():
+    <span class="kw">with</span> lock2:
+        <span class="fn">print</span>(<span class="str">"Thread 2 has acquired lock2"</span>)
+        <span class="kw">with</span> lock1:
+            <span class="fn">print</span>(<span class="str">"Thread 2 has acquired lock1"</span>)
+
+thread1 = threading.<span class="fn">Thread</span>(target=tarea1)
+thread2 = threading.<span class="fn">Thread</span>(target=tarea2)
+thread1.<span class="fn">start</span>(); thread2.<span class="fn">start</span>()
+thread1.<span class="fn">join</span>();  thread2.<span class="fn">join</span>()</pre></div>
+      <p><b>Yahan kya hua:</b> agar <code>thread1</code> ne <code>lock1</code> liya aur <code>thread2</code> ne <code>lock2</code>, to dono ek-doosre ke release ka wait karenge → <b>deadlock</b>.</p>
+      <h4>Deadlock kaise avoid karein?</h4>
+      <p>Sabse achha tarika — <b>strict lock ordering</b> rakho: saare threads locks ko <b>hamesha ek hi (same) order me</b> acquire karein. Aur tareeke: nested locks se bacho, lock par timeout lagao, aur jitna ho sake kam locks use karo.</p>
+      <div class="note warn"><b>Exam line:</b> "Deadlock se bachne ke liye locks acquire karne ka ek strict order set karo aur saare threads me wahi order follow karo."</div>
+      <div class="donebar"><button class="donebtn" data-q="q5">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="qcard" id="q6" data-keys="daemon thread background main thread terminate setDaemon true monitoring">
+    <div class="qhead"><div class="qnum">6</div><div class="qtitle">Daemon Threads — with example</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Daemon Threads with an example.</p>
+      <p><span class="term">Daemon threads</span> background threads hote hain jo main thread aur baaki non-daemon threads ke saath-saath chalte hain. Inhe aam taur par <b>supporting/background tasks</b> ke liye use karte hain — jaise background data processing ya monitoring.</p>
+      <p><b>Sabse important point:</b> daemon threads main program ko <b>exit hone se nahi rokte</b>. Jab main thread terminate hota hai, to saare daemon threads bhi turant terminate ho jate hain — chahe unka kaam pura hua ho ya nahi.</p>
+      <h4>Example</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>daemon_example.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> threading
+<span class="kw">import</span> time
+
+<span class="kw">def</span> <span class="fn">background_task</span>():
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="fn">print</span>(<span class="str">"Running in the background"</span>)
+        time.<span class="fn">sleep</span>(<span class="num">1</span>)
+
+daemon_thread = threading.<span class="fn">Thread</span>(target=background_task, daemon=<span class="kw">True</span>)
+daemon_thread.<span class="fn">start</span>()
+
+time.<span class="fn">sleep</span>(<span class="num">5</span>)
+<span class="fn">print</span>(<span class="str">"Main program ends"</span>)</pre></div>
+      <p><b>Explanation:</b> <code>background_task</code> ek daemon thread me chal raha hai. Main thread 5 second sleep karke khatam ho jata hai. Jaise hi main thread khatam hua, daemon thread bhi terminate ho gaya — bhale uska <code>while True</code> loop pura na hua ho.</p>
+      <div class="note tip"><b>Banane ka tarika:</b> <code>Thread(target=fn, daemon=True)</code> ya phir <code>thread.daemon = True</code> (start() se pehle set karo).</div>
+      <div class="donebar"><button class="donebtn" data-q="q6">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="qcard" id="q7" data-keys="regex regular expression re module compile search match group pattern none">
+    <div class="qhead"><div class="qnum">7</div><div class="qtitle">Regular Expressions (RegEx) — with examples</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Regular Expressions (RegEx) with suitable examples.</p>
+      <p><span class="term">Regular Expression</span> (short me RegEx/regX) ek <b>characters ki sequence</b> hai jo ek <b>search pattern</b> define karti hai. Simple shabdo me — ek string jo kisi text me kuch dhoondhne ke pattern ki tarah kaam kare.</p>
+      <p><b>Pattern ka matlab?</b> Text identify karne ki ek strategy — jaise "row me 3 digits", "do alphabets", ya email/phone number ka pattern. Real world me iska use bahut hai (email nikalna, phone number dhoondna, zip code, etc.).</p>
+      <p>RegEx use karne ke liye Python ka <code>re</code> module import karte hain. Agar pattern match na ho to <code>None</code> milta hai; match ho to ek <b>match object</b> milta hai.</p>
+      <h4>Example — match na milna (None)</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>regex_none.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> re
+pattern = re.<span class="fn">compile</span>(<span class="str">"flower"</span>)
+<span class="fn">print</span>(<span class="fn">type</span>(pattern))
+<span class="fn">print</span>(pattern.<span class="fn">search</span>(<span class="str">"candy"</span>))   <span class="com"># 'flower' nahi mila -> None</span></pre></div>
+      <h4>Example — match milna + group()</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>regex_match.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> re
+pattern = re.<span class="fn">compile</span>(<span class="str">"flower"</span>)
+match = pattern.<span class="fn">search</span>(<span class="str">"flower power"</span>)
+<span class="fn">print</span>(<span class="fn">type</span>(match))      <span class="com"># match object</span>
+<span class="fn">print</span>(match.<span class="fn">group</span>())     <span class="com"># Output: flower (jo string match hui)</span></pre></div>
+      <div class="note tip"><b>Yaad rakho:</b> <code>re.compile()</code> = pattern banao, <code>.search()</code> = string me dhoondho, <code>.group()</code> = matched text wapas do. Match na ho to <code>None</code>.</div>
+      <div class="donebar"><button class="donebtn" data-q="q7">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="qcard" id="q8" data-keys="quantifiers regex asterisk plus question mark m n occurrences findall digits">
+    <div class="qhead"><div class="qnum">8</div><div class="qtitle">Quantifiers in Regular Expressions</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain Quantifiers in Regular Expressions with examples.</p>
+      <p><span class="term">Quantifiers</span> batate hain ki uske <b>pehle wala element kitni baar</b> match hona chahiye. Ye RegEx ko powerful banate hain.</p>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Quantifier</th><th>Matlab (Hinglish)</th><th>Example</th></tr>
+        <tr><td><code>*</code></td><td>Zero ya zyada baar (0+)</td><td><code>a*</code> → '', 'a', 'aa'...</td></tr>
+        <tr><td><code>+</code></td><td>Ek ya zyada baar (1+)</td><td><code>a+</code> → 'a', 'aa'...</td></tr>
+        <tr><td><code>?</code></td><td>Zero ya ek baar (0 ya 1)</td><td><code>a?</code> → '', 'a'</td></tr>
+        <tr><td><code>{m}</code></td><td>Exactly m baar</td><td><code>a{3}</code> → 'aaa'</td></tr>
+        <tr><td><code>{m,n}</code></td><td>m se n ke beech baar</td><td><code>a{2,4}</code> → 'aa','aaa','aaaa'</td></tr>
+      </table></div>
+      <h4>Example</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>quantifiers.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> re
+
+pattern = <span class="str">r'\d{2,4}'</span>      <span class="com"># 2 se 4 digits ki sequence match karega</span>
+text = <span class="str">'123 12345 12'</span>
+
+matches = re.<span class="fn">findall</span>(pattern, text)
+<span class="fn">print</span>(matches)
+<span class="com"># Output: ['123', '12']  (12345 me se pehle 4 -> '1234' bhi aa sakta, yahan source ke hisab se)</span></pre></div>
+      <div class="note tip"><b>Trick:</b> <code>*</code>=zero+, <code>+</code>=one+, <code>?</code>=optional, <code>{n}</code>=exact, <code>{m,n}</code>=range. Bas itne hi quantifiers yaad rakho.</div>
+      <div class="donebar"><button class="donebtn" data-q="q8">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="qcard" id="q9" data-keys="special characters sequences regex backslash d w s b dot caret dollar findall">
+    <div class="qhead"><div class="qnum">9</div><div class="qtitle">Special Characters / Special Sequences in RegEx</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain the Special Characters / Special Sequences used in Regular Expressions.</p>
+      <h4>Special Sequences (backslash \ wale)</h4>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Sequence</th><th>Matlab</th></tr>
+        <tr><td><code>\d</code></td><td>Koi bhi digit ([0-9])</td></tr>
+        <tr><td><code>\D</code></td><td>Koi bhi non-digit character</td></tr>
+        <tr><td><code>\w</code></td><td>Koi alphanumeric + underscore ([a-zA-Z0-9_])</td></tr>
+        <tr><td><code>\W</code></td><td>Koi non-word character</td></tr>
+        <tr><td><code>\s</code></td><td>Koi whitespace (space, tab, newline)</td></tr>
+        <tr><td><code>\S</code></td><td>Koi non-whitespace character</td></tr>
+        <tr><td><code>\b</code></td><td>Word boundary</td></tr>
+        <tr><td><code>\B</code></td><td>Non-word boundary</td></tr>
+        <tr><td><code>\A</code></td><td>String ki shuruaat</td></tr>
+        <tr><td><code>\Z</code></td><td>String ka end</td></tr>
+      </table></div>
+      <h4>Special Characters (metacharacters)</h4>
+      <div class="tablewrap"><table class="modes">
+        <tr><th>Char</th><th>Matlab</th><th>Example</th></tr>
+        <tr><td><code>.</code></td><td>Koi bhi single char (newline chhodkar)</td><td><code>a.b</code> → 'aab','acb'</td></tr>
+        <tr><td><code>^</code></td><td>String ki shuruaat</td><td><code>^Hello</code></td></tr>
+        <tr><td><code>$</code></td><td>String ka end</td><td><code>world$</code></td></tr>
+      </table></div>
+      <h4>Example</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>special_seq.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> re
+text = <span class="str">"Hello, World! 123"</span>
+
+digits = re.<span class="fn">findall</span>(<span class="str">r'\d'</span>, text)
+<span class="fn">print</span>(digits)       <span class="com"># Output: ['1', '2', '3']</span>
+
+alphanum = re.<span class="fn">findall</span>(<span class="str">r'\w'</span>, text)
+<span class="fn">print</span>(alphanum)     <span class="com"># ['H','e','l','l','o','W','o','r','l','d','1','2','3']</span>
+
+words = re.<span class="fn">findall</span>(<span class="str">r'\b\w+\b'</span>, text)
+<span class="fn">print</span>(words)        <span class="com"># Output: ['Hello', 'World', '123']</span></pre></div>
+      <div class="note tip"><b>Common galti:</b> Special sequences me hamesha <b>raw string</b> use karo — <code>r'\d'</code> likho, sirf <code>'\d'</code> nahi.</div>
+      <div class="donebar"><button class="donebtn" data-q="q9">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="qcard" id="q10" data-keys="creating threads threading module Thread target args start join print_numbers square cube">
+    <div class="qhead"><div class="qnum">10</div><div class="qtitle">Creating threads using the threading module</div><div class="qtoggle">+</div></div>
+    <div class="qbody">
+      <p class="examq">Q. Explain how to create threads in Python using the threading module.</p>
+      <p>Python ka <span class="term">threading</span> module threads banane aur manage karne ke liye ek simple API deta hai. 4 steps me kaam hota hai.</p>
+      <h4>Steps</h4>
+      <p><b>Step 1 — Import:</b> <code>import threading</code>. <b>Step 2 — Thread banao:</b> <code>Thread</code> class ka object banao, usme <code>target</code> (jo function chalana hai) aur <code>args</code> (function ko bhejne wale arguments) do. <b>Step 3 — Start:</b> <code>start()</code> se thread chalu karo. <b>Step 4 — Join:</b> <code>join()</code> main program ko tab tak rok deta hai jab tak wo thread khatam na ho jaye.</p>
+      <h4>Example 1 — simple thread</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>create_thread.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> threading
+
+<span class="kw">def</span> <span class="fn">print_numbers</span>():
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+        <span class="fn">print</span>(i)
+
+thread = threading.<span class="fn">Thread</span>(target=print_numbers)
+thread.<span class="fn">start</span>()     <span class="com"># thread chalu</span>
+thread.<span class="fn">join</span>()      <span class="com"># thread khatam hone ka wait</span>
+<span class="com"># Output: 1 2 3 4 5</span></pre></div>
+      <h4>Example 2 — do threads (square & cube) saath me</h4>
+      <div class="codebox"><div class="codebar"><span class="dots"><i></i><i></i><i></i></span><span>square_cube.py</span><button class="copybtn">Copy</button></div>
+<pre><span class="kw">import</span> threading
+
+<span class="kw">def</span> <span class="fn">print_cube</span>(num):
+    <span class="fn">print</span>(<span class="str">"Cube: {}"</span>.<span class="fn">format</span>(num * num * num))
+
+<span class="kw">def</span> <span class="fn">print_square</span>(num):
+    <span class="fn">print</span>(<span class="str">"Square: {}"</span>.<span class="fn">format</span>(num * num))
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    t1 = threading.<span class="fn">Thread</span>(target=print_square, args=(<span class="num">10</span>,))
+    t2 = threading.<span class="fn">Thread</span>(target=print_cube,   args=(<span class="num">10</span>,))
+    t1.<span class="fn">start</span>(); t2.<span class="fn">start</span>()
+    t1.<span class="fn">join</span>();  t2.<span class="fn">join</span>()
+    <span class="fn">print</span>(<span class="str">"Done!"</span>)
+<span class="com"># Output:
+# Square: 100
+# Cube: 1000
+# Done!</span></pre></div>
+      <div class="note tip"><b>4 steps yaad rakho:</b> import → Thread(target, args) → start() → join().</div>
+      <div class="donebar"><button class="donebtn" data-q="q10">○ Mark as revised</button></div>
+    </div>
+  </article>
+
+  <div class="nores" id="nores">😕 Koi topic match nahi hua. Search clear karke try karo.</div>
+
+  <section class="quiz" id="quiz">
+    <h2>📝 Quick Self-Quiz</h2>
+    <div class="qmeta">10 MCQs — apni tayari check karo. Option par click karke answer dekho.</div>
+    <div id="quizBox"></div>
+    <div class="score" id="score"></div>
+    <button class="resetq" onclick="resetQuiz()">↺ Retry quiz</button>
+  </section>
+
+  </main>
+</div>
+
+<button class="toTop" id="toTop" title="Top par jao">↑</button>
+
+<footer>
+  Chapter 2: Regular Expressions &amp; Threads • <a href="index.html">← All Chapters</a> • Padhte raho ✓
+</footer>
+
+<script>
+const topics = [
+  ["q1","Process vs Thread"],
+  ["q2","Types of Threads"],
+  ["q3","Thread Synchronization"],
+  ["q4","Lock"],
+  ["q5","Deadlock"],
+  ["q6","Daemon Threads"],
+  ["q7","RegEx Basics"],
+  ["q8","Quantifiers"],
+  ["q9","Special Sequences"],
+  ["q10","Creating Threads"]
+];
+const toc=document.getElementById('toc');
+topics.forEach((t,i)=>{
+  const a=document.createElement('a');
+  a.href='#'+t[0]; a.dataset.target=t[0];
+  a.innerHTML=`<span class="num">${i+1}</span><span>${t[1]}</span>`;
+  a.onclick=(e)=>{e.preventDefault();openCard(t[0],true);};
+  toc.appendChild(a);
+});
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let done=load('ch2_done',{});
+function openCard(id,scroll){const c=document.getElementById(id);c.classList.add('open');if(scroll){window.scrollTo({top:c.offsetTop-110,behavior:'smooth'});}}
+document.querySelectorAll('.qhead').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+function setAll(open){document.querySelectorAll('.qcard').forEach(c=>c.classList.toggle('open',open));}
+document.querySelectorAll('.copybtn').forEach(btn=>{
+  btn.addEventListener('click',(e)=>{
+    e.stopPropagation();
+    const pre=btn.closest('.codebox').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(()=>{
+      const o=btn.textContent;btn.textContent='✓ Copied';setTimeout(()=>btn.textContent=o,1300);
+    }).catch(()=>{btn.textContent='Ctrl+C';});
+  });
+});
+function refreshDone(){
+  let n=0;
+  document.querySelectorAll('.donebtn').forEach(b=>{
+    const q=b.dataset.q;
+    if(done[q]){b.classList.add('done');b.textContent='✓ Revised';n++;}
+    else{b.classList.remove('done');b.textContent='○ Mark as revised';}
+  });
+  document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('done',!!done[a.dataset.target]));
+  const pct=Math.round(n/10*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('ptext').textContent=`${n} of 10 topics done (${pct}%)`;
+}
+document.querySelectorAll('.donebtn').forEach(b=>{
+  b.addEventListener('click',(e)=>{e.stopPropagation();const q=b.dataset.q;done[q]=!done[q];save('ch2_done',done);refreshDone();});
+});
+function resetProgress(){done={};save('ch2_done',done);refreshDone();}
+refreshDone();
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.toLowerCase().trim();let any=false;
+  document.querySelectorAll('.qcard').forEach(c=>{
+    const txt=(c.dataset.keys+' '+c.innerText).toLowerCase();
+    const show=q===''||txt.includes(q);
+    c.style.display=show?'':'none';
+    if(show&&q!=='')c.classList.add('open');
+    if(show)any=true;
+  });
+  document.getElementById('nores').style.display=any?'none':'block';
+});
+const themeBtn=document.getElementById('themeBtn');
+let theme=load('study_theme','dark');
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);themeBtn.textContent=theme==='dark'?'🌙':'☀️';}
+applyTheme();
+themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';save('study_theme',theme);applyTheme();};
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  toTop.classList.toggle('show',window.scrollY>500);
+  let cur='';
+  document.querySelectorAll('.qcard').forEach(c=>{if(window.scrollY>=c.offsetTop-150)cur=c.id;});
+  document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.target===cur));
+});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const quiz=[
+ {q:"Process ke baare me sach kya hai?",o:["Lightweight hota hai","Memory share karta hai","Isolated hota hai, apna address space","Bina system call ke banta hai"],a:2,e:"Process isolated hota hai aur apna PCB, stack & address space rakhta hai."},
+ {q:"User thread ka ek nuksaan (disadvantage)?",o:["Bahut slow create hota hai","Ek thread block hone par saare block ho sakte","Kernel directly manage karta hai","Memory share nahi karta"],a:1,e:"Kernel ko user threads ka pata nahi, isliye ek blocking call sab threads ko block kar sakti hai."},
+ {q:"Synchronization kyun chahiye?",o:["Code chhota karne","Race condition se bachne aur predictable result","Threads slow karne","Memory badhane"],a:1,e:"Synchronization race conditions rokta hai aur shared data consistent + predictable rakhta hai."},
+ {q:"threading.Lock() ka kaam?",o:["Naya thread banana","Ek time par sirf ek thread ko resource dena","File kholna","Thread delete karna"],a:1,e:"Lock ensure karta hai ek time par sirf ek thread shared resource access kare."},
+ {q:"Deadlock avoid karne ka best tarika?",o:["Zyada locks use karo","Locks ko strict same order me acquire karo","join() mat karo","daemon=True karo"],a:1,e:"Saare threads me locks ka ek hi (strict) order follow karna deadlock se bachata hai."},
+ {q:"Daemon thread ki khaas baat?",o:["Main program ko exit hone se rokta hai","Main thread khatam hote hi terminate ho jata hai","Hamesha kaam pura karta hai","Sabse zyada priority"],a:1,e:"Main thread terminate hote hi daemon threads bhi terminate ho jate hain, kaam adhura ho tab bhi."},
+ {q:"RegEx ke liye konsa module import karte hain?",o:["regex","re","threading","os"],a:1,e:"Python me regular expressions ke liye 're' module import karte hain."},
+ {q:"Match object se matched string konsa method deta hai?",o:[".search()",".compile()",".group()",".find()"],a:2,e:"match.group() actual matched string return karta hai."},
+ {q:"Quantifier '+' ka matlab?",o:["Zero ya zyada","Ek ya zyada","Zero ya ek","Exactly ek"],a:1,e:"'+' = ek ya zyada (1 or more) occurrences of preceding element."},
+ {q:"\\d kya match karta hai?",o:["Koi alphabet","Koi digit [0-9]","Whitespace","Word boundary"],a:1,e:"\\d koi bhi digit ([0-9]) ko match karta hai."}
+];
+const quizBox=document.getElementById('quizBox');
+let answered=0,correct=0;
+function buildQuiz(){
+  quizBox.innerHTML='';answered=0;correct=0;document.getElementById('score').style.display='none';
+  quiz.forEach((item,qi)=>{
+    const div=document.createElement('div');div.className='quizq';
+    let opts='';
+    item.o.forEach((op,oi)=>{opts+=`<label class="opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${op}</label>`;});
+    div.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div>${opts}<div class="expl">💡 ${item.e}</div>`;
+    quizBox.appendChild(div);
+  });
+  document.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      const qi=+opt.dataset.q,oi=+opt.dataset.o,parent=opt.closest('.quizq');
+      if(parent.classList.contains('answered'))return;
+      parent.classList.add('answered');
+      parent.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
+      const ans=quiz[qi].a;
+      parent.querySelector(`.opt[data-o="${ans}"]`).classList.add('correct');
+      if(oi===ans)correct++;else opt.classList.add('wrong');
+      answered++;
+      if(answered===quiz.length){
+        const s=document.getElementById('score');s.style.display='block';
+        s.textContent=`🎯 Score: ${correct} / ${quiz.length}  —  ${correct>=8?'Shabaash! 🔥':correct>=5?'Theek hai, thoda aur revise karo 📘':'Dobara padho, ho jayega! 💪'}`;
+      }
+    });
+  });
+}
+function resetQuiz(){buildQuiz();document.getElementById('quiz').scrollIntoView();}
+buildQuiz();
+document.addEventListener('keydown',(e)=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}});
+</script>
+</body>
+</html>
